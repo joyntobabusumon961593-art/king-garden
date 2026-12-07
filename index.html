@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4fbef">
+<title>KING GARDEN</title>
+<style>
+:root{--green:#398b42;--deep:#236b32;--lime:#e9f7df;--ink:#19351f;--muted:#7b8b7d;--line:#e8efe5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f1;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:480px;margin:auto;min-height:100vh;background:#f8fbf6;padding-bottom:88px}
+header{padding:22px 20px 16px;background:linear-gradient(135deg,#eaf8df,#f8fff3);border-radius:0 0 26px 26px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.5px;color:var(--deep)}.logo{width:42px;height:42px;border-radius:14px;background:#d8efc9;display:grid;place-items:center;font-size:24px}
+.pill{background:#fff;border:1px solid #dcebd5;border-radius:30px;padding:8px 12px;font-size:12px;color:var(--deep);font-weight:700}
+.greeting{margin:24px 0 14px;font-size:14px;color:#67816a}.greeting strong{display:block;color:var(--ink);font-size:22px;margin-top:4px}
+.balance{background:linear-gradient(135deg,#32833e,#54a64c);border-radius:22px;padding:20px;color:white;box-shadow:0 12px 26px #398b4226}.balance small{opacity:.85}.amount{font-size:34px;font-weight:850;margin:8px 0 18px}.balance-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.9}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 20px}.action{border:0;border-radius:15px;padding:14px;font-weight:750;font-size:14px;background:#e7f4df;color:var(--deep)}.action.primary{background:var(--green);color:white}
+main{padding:4px 20px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.section-head h2{font-size:17px;margin:0}.muted{font-size:12px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px 10px;text-align:center}.tile .emoji{font-size:23px}.tile b{display:block;font-size:13px;margin-top:8px}.tile small{color:var(--muted);font-size:11px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}.card-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.card h3{font-size:14px;margin:0 0 5px}.card p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.tag{font-size:11px;color:var(--deep);background:#edf7e8;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.progress{height:8px;background:#edf2e9;border-radius:20px;margin-top:13px;overflow:hidden}.progress span{display:block;width:42%;height:100%;background:#62aa55;border-radius:20px}
+.page{display:none}.page.active{display:block}.page-title{font-size:22px;margin:22px 0 5px}.page-sub{font-size:13px;color:var(--muted);margin:0 0 18px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:5}.nav button{border:0;background:transparent;color:#879487;font-size:10px;font-weight:650;padding:5px 0}.nav button span{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--green)}
+.notice{background:#f0f8e9;border:1px solid #dfedd5;border-radius:14px;padding:12px;font-size:12px;color:#55745a;line-height:1.5;margin-top:16px}
+button{cursor:pointer}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:26px;overflow:hidden;box-shadow:0 12px 50px #1d482014}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="top"><div class="brand"><div class="logo">🌱</div><div>KING GARDEN<small style="display:block;font-size:10px;font-weight:600;color:#779477;letter-spacing:1.5px">GROW • EARN • REPEAT</small></div></div><div class="pill">🌿 Garden Club</div></div>
+ <div class="greeting">Welcome back,<strong>Garden Member 👋</strong></div>
+ <div class="balance"><small>Total balance</small><div class="amount">$0.00</div><div class="balance-foot"><span>Available USDT</span><span>USDT wallet • Demo</span></div></div>
+</header>
+<div class="actions"><button class="action primary" data-page="wallet">＋ Deposit</button><button class="action" data-page="wallet">↗ Withdraw</button></div>
+<main>
+ <section class="page active" id="home">
+  <div class="section-head"><h2>Garden Overview</h2><span class="muted">Your activity</span></div>
+  <div class="quick"><div class="tile"><div class="emoji">🌻</div><b>Packages</b><small>Explore plans</small></div><div class="tile"><div class="emoji">🎯</div><b>Daily Tasks</b><small>Earn rewards</small></div><div class="tile"><div class="emoji">👥</div><b>Friends</b><small>Invite & grow</small></div></div>
+  <div class="section-head"><h2>Featured package</h2><span class="muted">View all →</span></div>
+  <div class="card"><div class="card-row"><div><h3>🌳 Starter Garden</h3><p>Explore your first garden package</p></div><span class="tag">Coming soon</span></div><div class="progress"><span></span></div></div>
+  <div class="notice">🌱 Your garden is ready to grow. Package purchases, rewards and wallet actions will be connected after the secure backend is configured.</div>
+ </section>
+ <section class="page" id="package"><h1 class="page-title">Garden Packages 🌳</h1><p class="page-sub">Choose a package and grow your garden.</p><div class="card"><div class="card-row"><div><h3>Starter Garden</h3><p>Package details will appear here.</p></div><span class="tag">Coming soon</span></div></div></section>
+ <section class="page" id="tasks"><h1 class="page-title">Daily Tasks 🎯</h1><p class="page-sub">Complete tasks to collect rewards.</p><div class="card"><div class="card-row"><div><h3>Daily check-in</h3><p>Daily reward task</p></div><span class="tag">Coming soon</span></div></div></section>
+ <section class="page" id="refer"><h1 class="page-title">Invite Friends 👥</h1><p class="page-sub">Grow your garden together.</p><div class="card"><h3>Your referral link</h3><p>Your personal invite link will appear here after Telegram login is connected.</p></div></section>
+ <section class="page" id="wallet"><h1 class="page-title">My Wallet 💳</h1><p class="page-sub">Manage your USDT balance.</p><div class="card"><div class="card-row"><div><h3>USDT Balance</h3><p>Available balance</p></div><strong>$0.00</strong></div></div><div class="card"><h3>Deposit & Withdraw</h3><p>Secure wallet actions will be enabled after backend and admin approval setup.</p></div></section>
+</main>
+<nav class="nav">
+ <button class="active" data-page="home"><span>🏡</span>Home</button>
+ <button data-page="package"><span>🌳</span>Package</button>
+ <button data-page="tasks"><span>🎯</span>Tasks</button>
+ <button data-page="refer"><span>👥</span>Refer</button>
+ <button data-page="wallet"><span>👛</span>Wallet</button>
+</nav>
+</div>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+</script>
+</body>
+</html>
