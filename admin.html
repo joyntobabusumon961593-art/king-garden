@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KING GARDEN · Admin Panel</title>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#183b27;background:#f3f8f1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#edf7e9,#f9fcf7)}
+header{padding:22px 18px;background:#fff;border-bottom:1px solid #e1ecdf;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;letter-spacing:.08em;color:#27733e}.tag{font-size:12px;color:#68816d;background:#edf6eb;padding:7px 10px;border-radius:20px}
+main{max-width:900px;margin:34px auto;padding:0 16px}.intro h1{margin:0 0 8px;font-size:27px}.intro p{margin:0;color:#718474}
+.notice{margin:22px 0;padding:15px 17px;border:1px solid #ead9a8;background:#fff9e8;color:#735b20;border-radius:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:#fff;border:1px solid #e3eee0;border-radius:18px;padding:20px;box-shadow:0 8px 24px #214c1710}.panel h2{margin:0 0 8px;font-size:18px}.panel p{margin:0;color:#718474;line-height:1.5;font-size:14px}.pill{display:inline-block;margin-top:16px;padding:7px 11px;border-radius:20px;background:#f1f4f0;color:#69776a;font-size:12px;font-weight:700}
+footer{text-align:center;color:#8a9a8c;font-size:12px;padding:30px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{margin:25px auto}.intro h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🌱 KING GARDEN</div><div class="tag">ADMIN AREA</div></header>
+<main>
+<section class="intro"><h1>Admin Panel</h1><p>Manage deposit and withdrawal requests securely.</p></section>
+<div class="notice"><strong>Setup pending:</strong> This is the separate Admin Panel page. Admin login, request lists, and Approve/Reject actions will be connected to the secure backend before it is used for real transactions. Do not enter passwords or payment details on this prototype.</div>
+<section class="grid">
+<article class="panel"><h2>Deposit Requests</h2><p>Review each user's deposit proof, Telegram name and ID, then approve or reject the request.</p><span class="pill">Backend connection pending</span></article>
+<article class="panel"><h2>Withdrawal Requests</h2><p>Review withdrawal amount and payment details, then approve or reject each request.</p><span class="pill">Backend connection pending</span></article>
+<article class="panel"><h2>User Management</h2><p>View registered users and their account details after secure admin authentication is enabled.</p><span class="pill">Coming next</span></article>
+<article class="panel"><h2>Activity Log</h2><p>Keep a record of admin decisions to help prevent duplicate or unauthorized actions.</p><span class="pill">Coming next</span></article>
+</section>
+</main>
+<footer>KING GARDEN · Private administration</footer>
+</body>
+</html>
