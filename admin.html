@@ -8,7 +8,7 @@
 :root{font-family:Inter,system-ui,Arial,sans-serif;color:#183b27;background:#f3f8f1}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#edf7e9,#f9fcf7)}
 header{padding:22px 18px;background:#fff;border-bottom:1px solid #e1ecdf;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:850;letter-spacing:.08em;color:#27733e}.tag{font-size:12px;color:#68816d;background:#edf6eb;padding:7px 10px;border-radius:20px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:850;letter-spacing:.08em;color:#27733e}.brand svg{width:25px;height:25px;stroke:#27733e;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tag{font-size:12px;color:#68816d;background:#edf6eb;padding:7px 10px;border-radius:20px}
 main{max-width:900px;margin:34px auto;padding:0 16px}.intro h1{margin:0 0 8px;font-size:27px}.intro p{margin:0;color:#718474}
 .notice{margin:22px 0;padding:15px 17px;border:1px solid #ead9a8;background:#fff9e8;color:#735b20;border-radius:14px;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:#fff;border:1px solid #e3eee0;border-radius:18px;padding:20px;box-shadow:0 8px 24px #214c1710}.panel h2{margin:0 0 8px;font-size:18px}.panel p{margin:0;color:#718474;line-height:1.5;font-size:14px}.pill{display:inline-block;margin-top:16px;padding:7px 11px;border-radius:20px;background:#f1f4f0;color:#69776a;font-size:12px;font-weight:700}
@@ -17,7 +17,7 @@ footer{text-align:center;color:#8a9a8c;font-size:12px;padding:30px}
 </style>
 </head>
 <body>
-<header><div class="brand">🌱 KING GARDEN</div><div class="tag">ADMIN AREA</div></header>
+<header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8m0 3C5 15 3 10 4 4c6 0 10 3 8 9m0-2c1-5 5-7 9-7 0 5-2 9-9 10"/></svg>KING GARDEN</div><div class="tag">ADMIN AREA</div></header>
 <main>
 <section class="intro"><h1>Admin Panel</h1><p>Manage deposit and withdrawal requests securely.</p></section>
 <div class="notice"><strong>Setup pending:</strong> This is the separate Admin Panel page. Admin login, request lists, and Approve/Reject actions will be connected to the secure backend before it is used for real transactions. Do not enter passwords or payment details on this prototype.</div>
