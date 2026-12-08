@@ -57,7 +57,7 @@ header{animation:gardenFadeUp .55s ease both}
 <body><div class="app">
 <header>
  <div class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8m0 3C5 15 3 10 4 4c6 0 10 3 8 9m0-2c1-5 5-7 9-7 0 5-2 9-9 10"/></svg></div><div>KING GARDEN<small style="display:block;font-size:9px;font-weight:700;color:#779477;letter-spacing:1.6px;margin-top:2px">GROW • EARN • REPEAT</small></div></div><div class="top-right"><div class="club"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8m0 3C5 15 3 10 4 4c6 0 10 3 8 9m0-2c1-5 5-7 9-7 0 5-2 9-9 10"/></svg>Garden Club</div><button class="notification-btn" type="button" aria-label="Customer Service" title="Customer Service" onclick="window.open('https://t.me/Golden_Usdt_Customer','_blank')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 11h8M8 15h5"/></svg></button><button class="notification-btn" type="button" aria-label="Notifications" onclick="showNotifications()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div></div>
- <div class="greeting">Welcome back,<strong>Garden Member</strong></div>
+ <div class="greeting">Welcome back,<strong id="gardenUserName">Garden Member</strong><small id="loginStatus" style="display:block;margin-top:5px;font-size:10px;color:#718772">Connecting Telegram account…</small></div>
 </header>
 <main>
 <section class="page active" id="home">
@@ -117,4 +117,33 @@ function closeTransactions(){document.getElementById('txOverlay').classList.remo
 function showCheckin(){document.getElementById('checkinOverlay').classList.add('open');document.body.style.overflow='hidden';}
 function closeCheckin(){document.getElementById('checkinOverlay').classList.remove('open');document.body.style.overflow='';}
 function filterTransactions(type,button){document.querySelectorAll('.tx-filter').forEach(b=>b.classList.remove('active'));button.classList.add('active');const content=document.getElementById('txContent');content.innerHTML='<div class="tx-empty"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-3-6 3zM9 8h6M9 12h6"/></svg><b>No '+(type==='all'?'transactions':type==='withdraw'?'withdrawals':type==='earning'?'earnings':'deposits')+' yet</b><p>Your transaction records will appear here after your account is connected.</p></div>';}
+
+async function connectTelegramAccount(){
+ const status=document.getElementById('loginStatus');
+ const name=document.getElementById('gardenUserName');
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){
+  if(status)status.textContent='Open this Mini App from Telegram to connect your account.';
+  return;
+ }
+ tg.ready();
+ try{tg.expand();}catch(e){}
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/telegram-auth',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Telegram login failed');
+  const user=result.user;
+  if(name)name.textContent=[user.first_name,user.last_name].filter(Boolean).join(' ')||'Garden Member';
+  if(status)status.textContent='Telegram account connected';
+  window.KING_GARDEN_USER=user;
+ }catch(error){
+  console.error('Telegram login:',error);
+  if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
+ }
+}
+connectTelegramAccount();
 </script></body></html>
