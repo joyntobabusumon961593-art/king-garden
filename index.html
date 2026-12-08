@@ -113,17 +113,17 @@ header{background:linear-gradient(145deg,#d8efca 0%,#f2fbe9 54%,#fff 100%);box-s
 </div>
 <div class="card" style="border:1px solid #dcebd5">
  <div class="card-row"><div><div class="tag" style="display:inline-block;margin-bottom:8px">ADVANCED</div><h3>Platinum Package</h3><p>Package duration: 1 month</p></div><div class="iconbox"><svg viewBox="0 0 24 24"><path d="m12 2 8 5-3 13H7L4 7l8-5zM4 7h16M9 7l3 13 3-13M8 4l4 3 4-3"/></svg></div></div>
- <div class="statgrid"><div class="stat"><small>Package price</small><b>$10.00</b></div><div class="stat"><small>Daily reward cap</small><b style="color:var(--green)">$4.00</b></div></div>
+ <div class="statgrid"><div class="stat"><small>Package price</small><b>$10.00</b></div><div class="stat"><small>Daily reward</small><b style="color:var(--green)">$4.00</b></div></div>
  <button class="widebtn package-buy-btn" type="button" data-package-name="Platinum Package" onclick="buyGardenPackage('Platinum Package')">Buy Package</button>
 </div>
 <div class="card" style="border:1px solid #dcebd5">
  <div class="card-row"><div><div class="tag" style="display:inline-block;margin-bottom:8px">PREMIUM</div><h3>Diamond Package</h3><p>Package duration: 1 month</p></div><div class="iconbox"><svg viewBox="0 0 24 24"><path d="m3 8 4-5h10l4 5-9 13L3 8zM3 8h18M7 3l5 18 5-18M3 8l9 0 9 0"/></svg></div></div>
- <div class="statgrid"><div class="stat"><small>Package price</small><b>$20.00</b></div><div class="stat"><small>Daily reward cap</small><b style="color:var(--green)">$8.00</b></div></div>
+ <div class="statgrid"><div class="stat"><small>Package price</small><b>$20.00</b></div><div class="stat"><small>Daily reward</small><b style="color:var(--green)">$8.00</b></div></div>
  <button class="widebtn package-buy-btn" type="button" data-package-name="Diamond Package" onclick="buyGardenPackage('Diamond Package')">Buy Package</button>
 </div>
 <div class="card" style="border:1px solid #dcebd5">
  <div class="card-row"><div><div class="tag" style="display:inline-block;margin-bottom:8px">ELITE</div><h3>Epic Package</h3><p>Package duration: 1 month</p></div><div class="iconbox"><svg viewBox="0 0 24 24"><path d="m12 2 2.4 6.1L21 10l-5 4.1 1.5 6.4L12 17l-5.5 3.5L8 14.1 3 10l6.6-1.9L12 2z"/></svg></div></div>
- <div class="statgrid"><div class="stat"><small>Package price</small><b>$50.00</b></div><div class="stat"><small>Daily reward cap</small><b style="color:var(--green)">$25.00</b></div></div>
+ <div class="statgrid"><div class="stat"><small>Package price</small><b>$50.00</b></div><div class="stat"><small>Daily reward</small><b style="color:var(--green)">$25.00</b></div></div>
  <button class="widebtn package-buy-btn" type="button" data-package-name="Epic Package" onclick="buyGardenPackage('Epic Package')">Buy Package</button>
 </div>
 <div class="notice" id="packageRewardNotice">Claim your fixed package reward once every 24 hours. Rewards are added to your USDT wallet balance. Package purchases use your available wallet balance.</div><div class="section-head"><h2>My Active Packages</h2><span class="muted">Your garden</span></div><div id="gardenUserPackages"><div class="card empty"><b>Connect Telegram</b><p>Your purchased packages will appear here.</p></div></div>
@@ -227,7 +227,7 @@ function renderGardenUserPackages(){
   const due=!p.last_claim_at||Date.now()-new Date(p.last_claim_at).getTime()>=86400000;
   const claimReady=due;
   const state=due?'Reward claim available':'Next claim in 24 hours';
-  return '<div class="card"><div class="card-row"><div><h3>'+escapeGardenText(name)+'</h3><p>Expires: '+escapeGardenText(formatGardenDate(p.expires_at))+'</p></div><span class="tag">ACTIVE</span></div><div class="statgrid"><div class="stat"><small>Purchase amount</small><b>$'+Number(p.purchase_amount_usdt||0).toFixed(2)+'</b></div><div class="stat"><small>Daily reward cap</small><b style="color:var(--green)">$'+cap.toFixed(2)+'</b></div></div><p style="margin-top:10px;font-size:11px;color:var(--muted)">'+state+'</p><button class="widebtn" type="button" '+(claimReady?'':'disabled style="opacity:.55"')+' onclick="claimGardenPackage(\''+p.id+'\')">'+(claimReady?'Claim reward':'Next claim in 24 hours')+'</button></div>';
+  return '<div class="card"><div class="card-row"><div><h3>'+escapeGardenText(name)+'</h3><p>Expires: '+escapeGardenText(formatGardenDate(p.expires_at))+'</p></div><span class="tag">ACTIVE</span></div><div class="statgrid"><div class="stat"><small>Purchase amount</small><b>$'+Number(p.purchase_amount_usdt||0).toFixed(2)+'</b></div><div class="stat"><small>Daily reward</small><b style="color:var(--green)">$'+cap.toFixed(2)+'</b></div></div><p style="margin-top:10px;font-size:11px;color:var(--muted)">'+state+'</p><button class="widebtn" type="button" '+(claimReady?'':'disabled style="opacity:.55"')+' onclick="claimGardenPackage(\''+p.id+'\')">'+(claimReady?'Claim reward':'Next claim in 24 hours')+'</button></div>';
  }).join('');
 }
 async function loadGardenPackages(){
