@@ -1,59 +1,25 @@
 <!doctype html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KING GARDEN · Admin Panel</title>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KING GARDEN · Admin</title>
 <style>
-:root{font-family:Inter,system-ui,Arial,sans-serif;color:#183b27;background:#f3f8f1}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(145deg,#edf7e9,#f9fcf7)}
-header{padding:20px 18px;background:#fff;border-bottom:1px solid #e1ecdf;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:850;letter-spacing:.08em;color:#27733e}.tag{font-size:12px;color:#68816d;background:#edf6eb;padding:7px 10px;border-radius:20px}
-main{max-width:900px;margin:34px auto;padding:0 16px}.intro h1{margin:0 0 8px;font-size:27px}.intro p{margin:0;color:#718474}
-.panel{background:#fff;border:1px solid #e3eee0;border-radius:18px;padding:22px;box-shadow:0 8px 24px #214c1710}
-.login{max-width:420px;margin:48px auto}.login h1{margin:0 0 8px}.muted{color:#718474;font-size:14px;line-height:1.5}
-label{display:block;margin:17px 0 7px;font-size:13px;font-weight:700}
-input{width:100%;padding:13px;border:1px solid #d7e4d5;border-radius:10px;font:inherit;outline-color:#27733e}
-button{border:0;border-radius:10px;background:#27733e;color:#fff;padding:13px 17px;font:700 14px inherit;cursor:pointer}
-.login button{width:100%;margin-top:20px}.error{color:#b42318;font-size:13px;min-height:20px;margin-top:12px}
-.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{background:#fff;border:1px solid #e3eee0;border-radius:16px;padding:20px}.tile h2{margin:0 0 8px;font-size:18px}.tile p{margin:0;color:#718474;line-height:1.5;font-size:14px}
-.status{display:inline-block;margin-top:15px;padding:7px 10px;border-radius:20px;background:#fff5d9;color:#80621a;font-size:12px;font-weight:700}
-footer{text-align:center;color:#8a9a8c;font-size:12px;padding:30px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}main{margin:25px auto}.intro h1{font-size:23px}}
-</style>
-</head>
-<body>
-<header><div class="brand">🌿 KING GARDEN</div><div class="tag">ADMIN AREA</div></header>
-<main>
-<section id="loginBox" class="panel login">
-<h1>Admin Login</h1><p class="muted">আপনার Admin Username ও Password দিয়ে লগইন করুন।</p>
-<form id="loginForm">
-<label for="username">Username</label><input id="username" name="username" autocomplete="username" required>
-<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
-<button type="submit" id="loginBtn">Login</button><div id="loginError" class="error" role="alert"></div>
-</form></section>
-<section id="dashboard" class="hidden">
-<div class="topline"><div class="intro"><h1>Admin Panel</h1><p>লগইন সফল হয়েছে। স্বাগতম, <strong id="adminName"></strong></p></div><button id="logoutBtn" type="button">Logout</button></div>
-<div class="panel muted" style="margin-bottom:16px"><strong>নোট:</strong> Admin login এবং secure session যুক্ত হয়েছে। Deposit/Withdrawal request list ও Approve/Reject backend এখনো যুক্ত হয়নি। এই প্যানেল দিয়ে আপাতত কোনো লেনদেন approve করবেন না।</div>
-<div class="grid">
-<article class="tile"><h2>Deposit Requests</h2><p>ডিপোজিট রিকোয়েস্ট, ইউজারের নাম ও Telegram ID দেখানোর ব্যবস্থা পরবর্তী ধাপে যুক্ত হবে।</p><span class="status">Backend pending</span></article>
-<article class="tile"><h2>Withdrawal Requests</h2><p>উইথড্র রিকোয়েস্ট এবং Approve/Reject কার্যক্রম পরবর্তী ধাপে যুক্ত হবে।</p><span class="status">Backend pending</span></article>
-<article class="tile"><h2>User Management</h2><p>ইউজার তালিকা ও ব্যালেন্স ব্যবস্থাপনা।</p><span class="status">Coming next</span></article>
-<article class="tile"><h2>Activity Log</h2><p>Admin-এর প্রতিটি কার্যক্রমের রেকর্ড।</p><span class="status">Coming next</span></article>
-</div></section>
-</main>
-<footer>KING GARDEN · Private administration</footer>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#183b27;background:#f3f8f1}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#edf7e9,#f9fcf7)}header{padding:18px;background:#fff;border-bottom:1px solid #e1ecdf;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;color:#27733e}.tag{font-size:12px;color:#68816d;background:#edf6eb;padding:7px 10px;border-radius:20px}main{max-width:1000px;margin:28px auto;padding:0 14px}.panel{background:#fff;border:1px solid #e3eee0;border-radius:16px;padding:20px;box-shadow:0 8px 24px #214c1710}.login{max-width:420px;margin:55px auto}label{display:block;margin:16px 0 7px;font-size:13px;font-weight:700}input{width:100%;padding:12px;border:1px solid #d7e4d5;border-radius:10px;font:inherit}button{border:0;border-radius:9px;background:#27733e;color:white;padding:11px 15px;font-weight:750;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.login button{width:100%;margin-top:18px}.hidden{display:none!important}.muted{color:#718474;font-size:13px;line-height:1.5}.error{color:#b42318;font-size:13px;min-height:20px;margin-top:10px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filters button{background:#eaf4e6;color:#286c39}.filters button.active{background:#27733e;color:white}.request{background:#fff;border:1px solid #e0eadc;border-radius:14px;padding:16px;margin:10px 0}.request-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.type{font-weight:850}.amount{font-size:20px;font-weight:900;color:#27733e}.meta{font-size:13px;color:#5e7562;line-height:1.7;margin-top:9px;overflow-wrap:anywhere}.pill{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800;background:#fff3d3;color:#805d10}.pill.approved{background:#e3f5e4;color:#24743b}.pill.rejected{background:#fde8e7;color:#ae332b}.actions{display:flex;gap:8px;margin-top:13px}.reject{background:#b43c34}.empty{padding:25px;text-align:center;color:#718474;background:#f8fbf6;border-radius:12px}.note{background:#f0f7ec;padding:12px;border-radius:12px;font-size:12px;color:#57705a;margin:12px 0}footer{text-align:center;color:#8a9a8c;font-size:12px;padding:28px}@media(max-width:560px){main{margin:18px auto}.request-top{align-items:flex-start}.amount{font-size:18px}}
+</style></head><body>
+<header><div class="brand">🌿 KING GARDEN</div><div class="tag">ADMIN AREA</div></header><main>
+<section id="loginBox" class="panel login"><h2>Admin Login</h2><p class="muted">Admin Username ও Password দিয়ে লগইন করুন।</p><form id="loginForm"><label>Username</label><input id="username" autocomplete="username" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><button id="loginBtn">Login</button><div id="loginError" class="error"></div></form></section>
+<section id="dashboard" class="hidden"><div class="topline"><div><h1 style="margin:0 0 5px">Wallet Requests</h1><div class="muted">স্বাগতম, <b id="adminName"></b></div></div><button id="logoutBtn">Logout</button></div>
+<div class="note">Approve করলে Deposit ব্যালেন্সে যোগ হবে এবং Withdrawal ব্যালেন্স থেকে কাটা হবে। Reject করলে ব্যালেন্স পরিবর্তন হবে না। প্রতিটি request একবারই review করা যাবে।</div>
+<div class="filters"><button class="active" data-filter="pending">Pending</button><button data-filter="deposit">Deposits</button><button data-filter="withdraw">Withdrawals</button><button data-filter="all">All requests</button></div>
+<div id="requestList"><div class="empty">Loading requests…</div></div></section></main><footer>KING GARDEN · Private administration</footer>
 <script>
-const loginBox=document.getElementById('loginBox'), dashboard=document.getElementById('dashboard');
-function showDashboard(name){loginBox.classList.add('hidden');dashboard.classList.remove('hidden');document.getElementById('adminName').textContent=name||'Admin';}
+const $=id=>document.getElementById(id);let allRequests=[];let currentFilter='pending';
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showDashboard(name){$('loginBox').classList.add('hidden');$('dashboard').classList.remove('hidden');$('adminName').textContent=name||'Admin';loadRequests();}
 async function checkSession(){try{const r=await fetch('/api/admin/session',{credentials:'same-origin',cache:'no-store'});const d=await r.json();if(d.authenticated)showDashboard(d.username);}catch{}}
-document.getElementById('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();const btn=document.getElementById('loginBtn'),err=document.getElementById('loginError');btn.disabled=true;btn.textContent='Logging in...';err.textContent='';
- try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:document.getElementById('username').value,password:document.getElementById('password').value})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Login failed');document.getElementById('password').value='';showDashboard(d.username);}
- catch(e){err.textContent=e.message;}finally{btn.disabled=false;btn.textContent='Login';}
-});
-document.getElementById('logoutBtn').addEventListener('click',async()=>{await fetch('/api/admin/logout',{method:'POST',credentials:'same-origin'});dashboard.classList.add('hidden');loginBox.classList.remove('hidden');});
+async function loadRequests(){ $('requestList').innerHTML='<div class="empty">Loading…</div>';try{const r=await fetch('/api/admin/requests',{credentials:'same-origin',cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not load');allRequests=d.requests||[];render();}catch(e){$('requestList').innerHTML='<div class="empty">'+esc(e.message)+'</div>';}}
+function render(){let rows=allRequests.filter(x=>currentFilter==='all'||(currentFilter==='pending'?x.status==='pending':x.request_type===currentFilter));if(!rows.length){$('requestList').innerHTML='<div class="empty">No requests found.</div>';return;}
+$('requestList').innerHTML=rows.map(r=>{const p=r.profile||{};const name=[p.first_name,p.last_name].filter(Boolean).join(' ')||p.username||'Unknown user';const status=String(r.status||'pending');return '<article class="request"><div class="request-top"><div><div class="type">'+(r.request_type==='deposit'?'⬇ Deposit':'⬆ Withdrawal')+'</div><div class="muted">'+esc(new Date(r.created_at).toLocaleString())+'</div></div><div style="text-align:right"><div class="amount">$'+esc(Number(r.amount_usdt).toFixed(2))+'</div><span class="pill '+esc(status)+'">'+esc(status.toUpperCase())+'</span></div></div><div class="meta"><b>'+esc(name)+'</b><br>Telegram ID: <b>'+esc(p.telegram_id||'—')+'</b><br>Username: @'+esc(p.username||'—')+'<br>Current balance: $'+esc(Number(p.balance_usdt||0).toFixed(2))+(r.wallet_address?'<br>Wallet: '+esc(r.wallet_address):'')+(r.txid?'<br>TXID: '+esc(r.txid):'')+'</div>'+(status==='pending'?'<div class="actions"><button onclick="review(\''+esc(r.id)+'\',\'approve\',this)">Approve</button><button class="reject" onclick="review(\''+esc(r.id)+'\',\'reject\',this)">Reject</button></div>':'')+'</article>';}).join('');}
+async function review(id,decision,btn){const label=decision==='approve'?'Approve':'Reject';if(!confirm(label+' this request?'))return;btn.disabled=true;try{const r=await fetch('/api/admin/review',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:id,decision})});const d=await r.json();if(!r.ok)throw Error(d.error||'Review failed');await loadRequests();}catch(e){alert(e.message);btn.disabled=false;}}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentFilter=b.dataset.filter;render();}));
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('loginBtn');b.disabled=true;$('loginError').textContent='';try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:$('username').value,password:$('password').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'Login failed');$('password').value='';showDashboard(d.username);}catch(e){$('loginError').textContent=e.message;}finally{b.disabled=false;}});
+$('logoutBtn').addEventListener('click',async()=>{await fetch('/api/admin/logout',{method:'POST',credentials:'same-origin'});$('dashboard').classList.add('hidden');$('loginBox').classList.remove('hidden');});
 checkSession();
-</script>
-</body></html>
+</script></body></html>
