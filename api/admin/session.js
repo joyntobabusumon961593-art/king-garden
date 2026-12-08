@@ -7,7 +7,7 @@ function valid(token, username, secret) {
   const parts = token.split(".");
   if (parts.length !== 3) return false;
   const [name, exp, mac] = parts;
-  if (name !== username || !/^\\d+$/.test(exp) || Number(exp) < Math.floor(Date.now() / 1000)) return false;
+  if (name !== username || !/^\d+$/.test(exp) || Number(exp) < Math.floor(Date.now() / 1000)) return false;
   const expected = sign(`${name}.${exp}`, secret);
   const a = Buffer.from(mac), b = Buffer.from(expected);
   return a.length === b.length && crypto.timingSafeEqual(a, b);
