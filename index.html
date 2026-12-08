@@ -147,7 +147,6 @@ function closeCheckin(){document.getElementById('checkinOverlay').classList.remo
 function setDailyCheckinDayStates(status){
  const lastDay=Number(status?.last_day_number)||0;
  const activeDay=Number(status?.next_day_number)||1;
- const claimedToday=!!status?.claimed_today;
  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
  const yesterdayKey=yesterday.toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'});
  const streakActive=!!status?.last_claim_date&&(status.last_claim_date===status.today||status.last_claim_date===yesterdayKey);
@@ -176,7 +175,40 @@ async function loadDailyCheckinStatus(){
    if(statusEl)statusEl.textContent='You have already claimed Day '+(result.last_day_number||day)+' today. Come back tomorrow!';
    if(btn){btn.disabled=true;btn.textContent='Claimed today ✓';}
   }else{
-   if(statusEl)statusEl.textContent='Your next reward is Day '+day+': 
+   if(statusEl)statusEl.textContent='Your next reward is Day '+day+': $'+reward.toFixed(2)+' USDT. You can claim once per Bangladesh day.';
+   if(btn){btn.disabled=false;btn.textContent='Claim $'+reward.toFixed(2)+' USDT';}
+  }
+ }catch(error){
+  if(statusEl)statusEl.textContent=error.message||'Could not load check-in status. Please try again.';
+  if(btn){btn.disabled=true;btn.textContent='Unavailable — retry later';}
+ }
+}
+async function claimDailyCheckin(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ const statusEl=document.getElementById('dailyCheckinStatus');
+ const btn=document.getElementById('dailyCheckinClaimBtn');
+ if(!tg||!tg.initData){if(statusEl)statusEl.textContent='Open the Mini App from Telegram to continue.';return;}
+ if(!btn||btn.disabled)return;
+ btn.disabled=true;btn.textContent='Claiming…';
+ if(statusEl)statusEl.textContent='Verifying your daily check-in…';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/daily-checkin',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,action:'claim'})});
+  const result=await response.json();
+  if(!response.ok||!result.ok){
+   if(result.already_claimed){if(statusEl)statusEl.textContent='You have already claimed today. Come back tomorrow!';await loadDailyCheckinStatus();return;}
+   throw new Error(result.error||'Could not claim reward');
+  }
+  const balance=Number(result.balance_usdt)||0;
+  if(window.KING_GARDEN_USER)window.KING_GARDEN_USER.balance_usdt=balance;
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=balance.toFixed(2);});
+  if(statusEl)statusEl.textContent='Success! Day '+result.day_number+' reward of $'+Number(result.reward_usdt).toFixed(2)+' USDT added to your wallet.';
+  btn.textContent='Claimed today ✓';
+  await Promise.all([loadWalletHistory(),loadDailyCheckinStatus()]);
+ }catch(error){
+  if(statusEl)statusEl.textContent=error.message||'Claim failed. Please try again.';
+  btn.disabled=false;btn.textContent='Try again';
+ }
+}
 function filterTransactions(type,button){document.querySelectorAll('#txOverlay .tx-filter').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const rows=(window.KING_GARDEN_REQUESTS||[]).filter(r=>type==='all'||(type==='deposit'&&r.request_type==='deposit')||(type==='withdraw'&&r.request_type==='withdraw')||(type==='earning'&&r.request_type==='earning'));renderRequestList('txContent',rows,'No transactions yet');}
 
 const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
