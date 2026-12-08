@@ -223,7 +223,7 @@ function renderRequestList(targetId,rows,emptyTitle){
   return;
  }
  target.innerHTML='<div class="tx-list">'+rows.map(r=>{
-  const status=r.request_type==='earning'?'Complete':requestStatusLabel(r.status);
+  const status=r.request_type==='earning'?'Complete':(r.request_type==='withdraw'&&String(r.status||'').toLowerCase()==='approved'?'Paid':requestStatusLabel(r.status));
   const color=status==='Approved'||status==='Complete'?'#237a3b':status==='Rejected'?'#b54747':'#9a7418';
   const tx=String(r.txid||'');
   const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';
