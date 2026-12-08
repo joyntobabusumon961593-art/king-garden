@@ -153,7 +153,7 @@ function setDailyCheckinDayStates(status){
  for(let day=1;day<=7;day++){
   const label=document.getElementById('checkinDayState'+day);
   const card=document.getElementById('checkinDay'+day);
-  const completed=streakActive&&day<=lastDay;
+  const completed=streakActive&&day<=lastDay&&(!!status?.claimed_today||activeDay>1);
   if(label)label.textContent=completed?'✓ Claimed':day===activeDay?'Next reward':'Daily reward';
   if(card){card.style.borderColor=completed?'#9bd39b':day===activeDay?'#72b96c':'#e6eee2';card.style.background=completed?'#f1faf0':'#fff';}
  }
