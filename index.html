@@ -97,36 +97,36 @@ header{background:linear-gradient(145deg,#d8efca 0%,#f2fbe9 54%,#fff 100%);box-s
 </section>
 <section class="page" id="package">
 <h1 class="page-title">Garden Packages</h1>
-<p class="page-sub">Choose a package and review its price, daily reward and 1-month duration.</p>
+<p class="page-sub">Choose a package. Daily rewards are maximum caps, paid only when the funded reward pool has available balance.</p>
 <div class="card" style="border-color:#dcebd5;background:linear-gradient(135deg,#f1f9eb,#fff)">
  <div class="card-row"><div><h3 style="color:var(--deep)">Package plans</h3><p>All package values are displayed in USDT.</p></div><span class="tag">5 Packages</span></div>
 </div>
 <div class="card" style="border:1px solid #dcebd5">
  <div class="card-row"><div><div class="tag" style="display:inline-block;margin-bottom:8px">STARTER</div><h3>Silver Package</h3><p>Package duration: 1 month</p></div><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M7 8l-3 7h8L7 8zm10 0-4 7h8l-4-7zM8 21h8"/></svg></div></div>
- <div class="statgrid"><div class="stat"><small>Package price</small><b>$2.00</b></div><div class="stat"><small>Daily reward</small><b style="color:var(--green)">$0.50</b></div></div>
- <button class="widebtn" type="button" disabled style="opacity:.55">Purchase unavailable</button>
+ <div class="statgrid"><div class="stat"><small>Package price</small><b>$2.00</b></div><div class="stat"><small>Daily reward cap</small><b style="color:var(--green)">$0.50</b></div></div>
+ <button class="widebtn package-buy-btn" type="button" data-package-name="Silver Package" onclick="buyGardenPackage('Silver Package')">Buy Package</button>
 </div>
 <div class="card" style="border:1px solid #dcebd5">
  <div class="card-row"><div><div class="tag" style="display:inline-block;margin-bottom:8px">POPULAR</div><h3>Gold Package</h3><p>Package duration: 1 month</p></div><div class="iconbox"><svg viewBox="0 0 24 24"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div></div>
- <div class="statgrid"><div class="stat"><small>Package price</small><b>$5.00</b></div><div class="stat"><small>Daily reward</small><b style="color:var(--green)">$2.00</b></div></div>
- <button class="widebtn" type="button" disabled style="opacity:.55">Purchase unavailable</button>
+ <div class="statgrid"><div class="stat"><small>Package price</small><b>$5.00</b></div><div class="stat"><small>Daily reward cap</small><b style="color:var(--green)">$2.00</b></div></div>
+ <button class="widebtn package-buy-btn" type="button" data-package-name="Gold Package" onclick="buyGardenPackage('Gold Package')">Buy Package</button>
 </div>
 <div class="card" style="border:1px solid #dcebd5">
  <div class="card-row"><div><div class="tag" style="display:inline-block;margin-bottom:8px">ADVANCED</div><h3>Platinum Package</h3><p>Package duration: 1 month</p></div><div class="iconbox"><svg viewBox="0 0 24 24"><path d="m12 2 8 5-3 13H7L4 7l8-5zM4 7h16M9 7l3 13 3-13M8 4l4 3 4-3"/></svg></div></div>
- <div class="statgrid"><div class="stat"><small>Package price</small><b>$10.00</b></div><div class="stat"><small>Daily reward</small><b style="color:var(--green)">$4.00</b></div></div>
- <button class="widebtn" type="button" disabled style="opacity:.55">Purchase unavailable</button>
+ <div class="statgrid"><div class="stat"><small>Package price</small><b>$10.00</b></div><div class="stat"><small>Daily reward cap</small><b style="color:var(--green)">$4.00</b></div></div>
+ <button class="widebtn package-buy-btn" type="button" data-package-name="Platinum Package" onclick="buyGardenPackage('Platinum Package')">Buy Package</button>
 </div>
 <div class="card" style="border:1px solid #dcebd5">
  <div class="card-row"><div><div class="tag" style="display:inline-block;margin-bottom:8px">PREMIUM</div><h3>Diamond Package</h3><p>Package duration: 1 month</p></div><div class="iconbox"><svg viewBox="0 0 24 24"><path d="m3 8 4-5h10l4 5-9 13L3 8zM3 8h18M7 3l5 18 5-18M3 8l9 0 9 0"/></svg></div></div>
- <div class="statgrid"><div class="stat"><small>Package price</small><b>$20.00</b></div><div class="stat"><small>Daily reward</small><b style="color:var(--green)">$8.00</b></div></div>
- <button class="widebtn" type="button" disabled style="opacity:.55">Purchase unavailable</button>
+ <div class="statgrid"><div class="stat"><small>Package price</small><b>$20.00</b></div><div class="stat"><small>Daily reward cap</small><b style="color:var(--green)">$8.00</b></div></div>
+ <button class="widebtn package-buy-btn" type="button" data-package-name="Diamond Package" onclick="buyGardenPackage('Diamond Package')">Buy Package</button>
 </div>
 <div class="card" style="border:1px solid #dcebd5">
  <div class="card-row"><div><div class="tag" style="display:inline-block;margin-bottom:8px">ELITE</div><h3>Epic Package</h3><p>Package duration: 1 month</p></div><div class="iconbox"><svg viewBox="0 0 24 24"><path d="m12 2 2.4 6.1L21 10l-5 4.1 1.5 6.4L12 17l-5.5 3.5L8 14.1 3 10l6.6-1.9L12 2z"/></svg></div></div>
- <div class="statgrid"><div class="stat"><small>Package price</small><b>$50.00</b></div><div class="stat"><small>Daily reward</small><b style="color:var(--green)">$25.00</b></div></div>
- <button class="widebtn" type="button" disabled style="opacity:.55">Purchase unavailable</button>
+ <div class="statgrid"><div class="stat"><small>Package price</small><b>$50.00</b></div><div class="stat"><small>Daily reward cap</small><b style="color:var(--green)">$25.00</b></div></div>
+ <button class="widebtn package-buy-btn" type="button" data-package-name="Epic Package" onclick="buyGardenPackage('Epic Package')">Buy Package</button>
 </div>
-<div class="notice">Package details are currently displayed for preview. Purchasing packages and receiving daily rewards are not active until the app's backend and payment system are connected. Daily rewards are not guaranteed returns.</div>
+<div class="notice" id="packageRewardNotice">Daily reward amounts are maximum caps, not guaranteed returns. Actual payouts depend on real funds deposited into the reward reserve. Package purchases use your available USDT wallet balance. Rewards are paused until the reserve is funded.</div><div class="section-head"><h2>My Active Packages</h2><span class="muted">Your garden</span></div><div id="gardenUserPackages"><div class="card empty"><b>Connect Telegram</b><p>Your purchased packages will appear here.</p></div></div>
 </section>
 <section class="page" id="tasks"><h1 class="page-title">Daily Tasks</h1><p class="page-sub">Complete available activities and track your rewards.</p><button class="card" type="button" onclick="showCheckin()" style="width:100%;text-align:left;color:inherit;border:1px solid var(--line);"><div class="card-row"><div class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div><div style="flex:1"><h3>Daily check-in</h3><p>Claim your daily USDT reward.</p></div><span class="tag">Claim</span></div></button><div class="card"><div class="card-row"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M3 11v2a2 2 0 0 0 2 2h2l3 5h3l-2-6 8 3V7l-8 3H5a2 2 0 0 0-2 1zM19 9l2-2M19 15l2 2"/></svg></div><div style="flex:1"><h3>Community task</h3><p>Join the community and complete tasks.</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><span class="tag">Coming soon</span><strong class="money" style="color:var(--green);font-size:13px"><svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg>$0.05</strong></div></div></div></section>
 <section class="page" id="refer"><h1 class="page-title">Invite Friends</h1><p class="page-sub">Invite friends and grow the KING GARDEN community.</p><div class="card"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg></div><h3 style="margin-top:12px">Your referral link</h3><p>Share this link with friends. Their first Mini App opening through this link will be recorded as your referral.</p><input id="referralLinkInput" readonly value="Connect Telegram to generate your link" style="width:100%;margin-top:10px;padding:12px;border:1px solid #dcebd5;border-radius:12px;background:#f8fbf6;color:#236b32;font-size:11px"><button id="copyReferralLink" class="widebtn secondarybtn" type="button" disabled onclick="copyReferralLink()">Copy referral link</button></div><div class="card" style="margin-top:14px"><div class="card-row"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div style="flex:1"><h3>Referral Commission</h3><p>Earn 20% commission on every deposit made by your referred friends. This commission is paid separately by KING GARDEN and is not deducted from your friend's deposit.</p></div><strong style="color:var(--green);font-size:18px">20%</strong></div><p style="margin:10px 0 0;font-size:11px;color:var(--muted)">Example: If your friend deposits $10.00, your referral commission will be $2.00 USDT.</p></div><div class="card" style="margin-top:14px"><h3 style="margin:0 0 14px">Referral Milestone Rewards</h3><div class="milestone" style="margin-bottom:16px"><div class="card-row"><strong>100 Referrals</strong><strong class="money" style="color:var(--green)"><svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg>$3.00</strong></div><div class="card-row" style="margin:6px 0 7px"><small class="muted" id="refProgress100">0 / 100</small><small class="muted">0%</small></div><div style="height:9px;background:#eaf2e6;border-radius:20px;overflow:hidden"><div id="refBar100" style="height:100%;width:0%;background:linear-gradient(90deg,#398b42,#75c66a);border-radius:20px;transition:width .4s ease"></div></div></div><div class="milestone" style="margin-bottom:16px"><div class="card-row"><strong>200 Referrals</strong><strong class="money" style="color:var(--green)"><svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg>$10.00</strong></div><div class="card-row" style="margin:6px 0 7px"><small class="muted" id="refProgress200">0 / 200</small><small class="muted">0%</small></div><div style="height:9px;background:#eaf2e6;border-radius:20px;overflow:hidden"><div id="refBar200" style="height:100%;width:0%;background:linear-gradient(90deg,#398b42,#75c66a);border-radius:20px;transition:width .4s ease"></div></div></div><div class="milestone"><div class="card-row"><strong>500 Referrals</strong><strong class="money" style="color:var(--green)"><svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg>$50.00</strong></div><div class="card-row" style="margin:6px 0 7px"><small class="muted" id="refProgress500">0 / 500</small><small class="muted">0%</small></div><div style="height:9px;background:#eaf2e6;border-radius:20px;overflow:hidden"><div id="refBar500" style="height:100%;width:0%;background:linear-gradient(90deg,#398b42,#75c66a);border-radius:20px;transition:width .4s ease"></div></div></div><p style="font-size:11px;color:var(--muted);margin:12px 0 0">Referral count updates when your friends open the Mini App through your personal link.</p></div><div class="statgrid"><div class="stat"><small>Total referrals</small><b id="totalReferralCount">0</b></div><div class="stat"><small>Referral rewards</small><b><span class="money"><svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg>$0.00</span></b></div></div></section>
@@ -137,7 +137,7 @@ header{background:linear-gradient(145deg,#d8efca 0%,#f2fbe9 54%,#fff 100%);box-s
 <script>
 function updateReferralProgress(count){const total=Math.max(0,Math.floor(Number(count)||0));[100,200,500].forEach(goal=>{const current=Math.min(total,goal);const percent=Math.min(100,(current/goal)*100);const label=document.getElementById("refProgress"+goal);const bar=document.getElementById("refBar"+goal);if(label)label.textContent=current+" / "+goal;if(bar)bar.style.width=percent+"%";});}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{showPage(b.dataset.page);if(b.dataset.page==='package')loadGardenPackages();}));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
 function showNotifications(){document.getElementById('txOverlay').classList.add('open');document.body.style.overflow='hidden';}
 function closeTransactions(){document.getElementById('txOverlay').classList.remove('open');document.body.style.overflow='';}
@@ -209,6 +209,937 @@ async function claimDailyCheckin(){
   btn.disabled=false;btn.textContent='Try again';
  }
 }
+
+const KING_GARDEN_PACKAGE_API='https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/package-api';
+let KING_GARDEN_PACKAGE_DATA=[];
+let KING_GARDEN_USER_PACKAGES=[];
+let KING_GARDEN_REWARD_RESERVE=0;
+async function callGardenPackageApi(payload){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData)throw new Error('Open the Mini App from Telegram first.');
+ const response=await fetch(KING_GARDEN_PACKAGE_API,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({...payload,initData:tg.initData})});
+ const result=await response.json();
+ if(!response.ok||!result.ok)throw new Error(result.error||'Package request failed.');
+ return result;
+}
+function renderGardenUserPackages(){
+ const target=document.getElementById('gardenUserPackages');
+ if(!target)return;
+ const active=KING_GARDEN_USER_PACKAGES.filter(p=>p.status==='active');
+ if(!active.length){target.innerHTML='<div class="card empty"><b>No active packages yet</b><p>Buy a package above to start your garden.</p></div>';return;}
+ target.innerHTML=active.map(p=>{
+  const name=p.packages?.name||'Garden Package';
+  const cap=Number(p.packages?.reward_usdt||0);
+  const due=!p.last_claim_at||Date.now()-new Date(p.last_claim_at).getTime()>=86400000;
+  const claimReady=due&&KING_GARDEN_REWARD_RESERVE>0;
+  const state=KING_GARDEN_REWARD_RESERVE<=0?'Rewards paused — reserve not funded':due?'Reward claim available':'Next claim in 24 hours';
+  return '<div class="card"><div class="card-row"><div><h3>'+escapeGardenText(name)+'</h3><p>Expires: '+escapeGardenText(formatGardenDate(p.expires_at))+'</p></div><span class="tag">ACTIVE</span></div><div class="statgrid"><div class="stat"><small>Purchase amount</small><b>{document.querySelectorAll('#txOverlay .tx-filter').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const rows=(window.KING_GARDEN_REQUESTS||[]).filter(r=>type==='all'||(type==='deposit'&&r.request_type==='deposit')||(type==='withdraw'&&r.request_type==='withdraw')||(type==='earning'&&r.request_type==='earning'));renderRequestList('txContent',rows,'No transactions yet');}
+
+const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
+function escapeGardenText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatGardenDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString();}
+function requestStatusLabel(status){const x=String(status||'pending').toLowerCase();return x==='approved'?'APPROVED':x==='rejected'?'REJECTED':'PENDING';}
+function renderRequestList(targetId,rows,emptyTitle){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ if(!rows.length){
+  target.innerHTML='<div class="tx-empty"><b>'+escapeGardenText(emptyTitle)+'</b><p>Your deposit requests will appear here after submission.</p></div>';
+  return;
+ }
+ target.innerHTML='<div class="tx-list">'+rows.map(r=>{
+  const requestType=String(r.request_type||'').toLowerCase();
+  const rawStatus=String(r.status||'pending').toLowerCase();
+  const isWithdraw=requestType.includes('withdraw');
+  const isCompletedWithdraw=isWithdraw&&['approved','paid','complete','completed'].includes(rawStatus);
+  const status=requestType==='earning'?'COMPLETE':isCompletedWithdraw?'PAID':requestStatusLabel(r.status);
+  const color=status==='APPROVED'||status==='COMPLETE'||status==='PAID'?'#237a3b':status==='REJECTED'?'#b54747':'#9a7418';
+  const tx=String(r.txid||'');
+  const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';
+  const amount=Number(r.amount_usdt||0).toFixed(2);
+  return '<div class="tx-item"><div><strong style="display:flex;align-items:center;gap:5px">'+escapeGardenText(r.request_type==='deposit'?'Deposit':r.request_type==='withdraw'?'Withdrawal':'Daily Check-in')+' · <svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg> $'+amount+'</strong><small>'+escapeGardenText(formatGardenDate(r.created_at))+'</small><small>'+escapeGardenText(r.request_type==='earning'?(r.description||'Daily Check-in reward'):'')+'</small></div><strong style="color:'+color+'">'+status+'</strong></div>';
+ }).join('')+'</div>';
+}
+function openDepositModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('depositOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeDepositModal(){document.getElementById('depositOverlay').classList.remove('open');document.body.style.overflow='';}
+async function copyDepositAddress(){const btn=document.querySelector('#depositOverlay .tx-filter');const status=document.getElementById('depositStatus');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(KING_GARDEN_DEPOSIT_ADDRESS);}else{const input=document.getElementById('depositAddressInput');input.focus();input.select();if(!document.execCommand('copy'))throw new Error('Copy failed');}if(status)status.textContent='Address copied successfully!';if(btn){const original=btn.textContent;btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent=original;btn.classList.remove('copied');},1800);}}catch(e){if(status)status.textContent='Could not copy. Please copy the address manually.';}}
+async function submitDepositRequest(){const amountInput=document.getElementById('depositAmount');const txInput=document.getElementById('depositTxid');const status=document.getElementById('depositStatus');const btn=document.getElementById('submitDepositBtn');const amount=Number(amountInput.value);const txid=txInput.value.trim();const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}if(!Number.isFinite(amount)||amount<1||!/^\d+(?:\.\d{1,6})?$/.test(amountInput.value.trim())){status.textContent='Enter a valid amount (minimum 1 USDT, up to 6 decimals).';return;}if(!txid||txid.length>200){status.textContent='Enter your TXID (maximum 200 characters). Admin will verify it manually.';return;}btn.disabled=true;btn.textContent='Submitting...';status.textContent='Submitting your request securely...';try{const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/deposit-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount,txid})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit deposit request');status.innerHTML='<div role="status" style="display:flex;align-items:center;gap:9px;padding:12px;background:#eaf7e9;border:1px solid #bfe2bd;border-radius:12px;color:#237a3b;font-size:12px;font-weight:800"><span style="width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#2f9b4b;color:#fff;display:grid;place-items:center;font-size:16px">✓</span><span>Deposit Request Sent Successfully!<small style="display:block;font-size:10px;font-weight:600;color:#55745a;margin-top:3px">Your request is Pending admin verification.</small></span></div>';amountInput.value='';txInput.value='';btn.textContent='Request submitted';}catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit deposit request';}}
+
+function openWithdrawModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('withdrawOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeWithdrawModal(){document.getElementById('withdrawOverlay').classList.remove('open');document.body.style.overflow='';}
+async function submitWithdrawRequest(){
+ const amountInput=document.getElementById('withdrawAmount'),walletInput=document.getElementById('withdrawWallet'),status=document.getElementById('withdrawStatus'),btn=document.getElementById('submitWithdrawBtn');
+ const amountText=amountInput.value.trim(),amount=Number(amountText),wallet=walletInput.value.trim(),tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}
+ if(!/^\d+(?:\.\d{1,6})?$/.test(amountText)||!Number.isFinite(amount)||amount<3){status.textContent='Minimum withdrawal is 3 USDT. Enter a valid amount.';return;}
+ if(wallet.length<20||wallet.length>200){status.textContent='Enter a valid USDT BEP20 wallet address.';return;}
+ btn.disabled=true;btn.textContent='Submitting…';status.textContent='Submitting your request securely…';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/withdraw-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount:amountText,wallet_address:wallet})});
+  const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit withdrawal request');
+  status.textContent='Withdrawal request submitted. Status: Pending admin review.';amountInput.value='';walletInput.value='';
+  if(window.KING_GARDEN_USER){const current=Number(window.KING_GARDEN_USER.balance_usdt)||0;const next=Math.max(0,current-amount);window.KING_GARDEN_USER.balance_usdt=next;['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=next.toFixed(2);});}
+  await loadWalletHistory();btn.textContent='Request submitted';
+ }catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit withdrawal request';}
+}
+function copyReferralLink(){const input=document.getElementById('referralLinkInput');if(!input||!input.value||input.value.startsWith('Connect Telegram'))return;const button=document.getElementById('copyReferralLink');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(()=>{if(button){button.textContent='Copied!';setTimeout(()=>button.textContent='Copy referral link',1600);}}).catch(()=>{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';});}else{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';}}
+async function connectTelegramAccount(){
+ const status=document.getElementById('loginStatus');
+ const name=document.getElementById('gardenUserName');
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){
+  if(status)status.textContent='Open this Mini App from Telegram to connect your account.';
+  return;
+ }
+ tg.ready();
+ try{tg.expand();}catch(e){}
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/telegram-auth',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Telegram login failed');
+  const user=result.user;
+  if(name)name.textContent=[user.first_name,user.last_name].filter(Boolean).join(' ')||'Garden Member';
+  const balance=Number(user.balance_usdt);
+  const formattedBalance=Number.isFinite(balance)?balance.toFixed(2):'0.00';
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formattedBalance;});
+  if(status)status.textContent='Telegram account connected';
+  const referralCount=Math.max(0,Number(user.referral_count)||0);
+  const referralInput=document.getElementById('referralLinkInput');
+  const copyButton=document.getElementById('copyReferralLink');
+  if(referralInput&&user.referral_link)referralInput.value=user.referral_link;
+  if(copyButton)copyButton.disabled=!user.referral_link;
+  ['homeReferralCount','totalReferralCount'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=String(referralCount);});
+  updateReferralProgress(referralCount);
+  window.KING_GARDEN_USER=user;
+  loadWalletHistory();
+  loadGardenPackages();
+ }catch(error){
+  console.error('Telegram login:',error);
+  if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
+ }
+}
+connectTelegramAccount();
+async function refreshWalletHistory(){const button=document.getElementById('refreshWalletHistoryBtn');if(button&&button.disabled)return;if(button){button.disabled=true;button.textContent='↻ Refreshing…';}try{await loadWalletHistory();}finally{if(button){button.disabled=false;button.textContent='↻ Refresh';}}}
+async function loadWalletHistory(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ const target=document.getElementById('walletRecentTransactions');
+ if(!tg||!tg.initData){
+  if(target)target.innerHTML='<div class="tx-empty"><b>Open from Telegram</b><p>Sign in to view your deposit history.</p></div>';
+  return;
+ }
+ if(target)target.innerHTML='<div class="card empty"><b>Loading transactions…</b></div>';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/wallet-history',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Could not load history');
+  window.KING_GARDEN_REQUESTS=Array.isArray(result.requests)?result.requests:[];
+  const totalDeposits=Number(result.total_deposits_usdt)||0;
+  const totalWithdrawals=Number(result.total_withdrawals_usdt)||0;
+  const depositTotalEl=document.getElementById('walletTotalDeposits');
+  const withdrawalTotalEl=document.getElementById('walletTotalWithdrawals');
+  if(depositTotalEl)depositTotalEl.textContent='$'+totalDeposits.toFixed(2);
+  if(withdrawalTotalEl)withdrawalTotalEl.textContent='$'+totalWithdrawals.toFixed(2);
+  renderRequestList('walletRecentTransactions',window.KING_GARDEN_REQUESTS.slice(0,5),'No transactions yet');
+  const active=document.querySelector('#txOverlay .tx-filter.active');
+  if(active)filterTransactions(active.dataset.filter||'all',active);
+ }catch(error){
+  console.error('Wallet history:',error);
+  if(target)target.innerHTML='<div class="tx-empty"><b>Could not load history</b><p>Please tap Refresh to try again.</p></div>';
+ }
+}
+
+</script></body></html>+Number(p.purchase_amount_usdt||0).toFixed(2)+'</b></div><div class="stat"><small>Daily reward cap</small><b style="color:var(--green)">{document.querySelectorAll('#txOverlay .tx-filter').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const rows=(window.KING_GARDEN_REQUESTS||[]).filter(r=>type==='all'||(type==='deposit'&&r.request_type==='deposit')||(type==='withdraw'&&r.request_type==='withdraw')||(type==='earning'&&r.request_type==='earning'));renderRequestList('txContent',rows,'No transactions yet');}
+
+const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
+function escapeGardenText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatGardenDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString();}
+function requestStatusLabel(status){const x=String(status||'pending').toLowerCase();return x==='approved'?'APPROVED':x==='rejected'?'REJECTED':'PENDING';}
+function renderRequestList(targetId,rows,emptyTitle){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ if(!rows.length){
+  target.innerHTML='<div class="tx-empty"><b>'+escapeGardenText(emptyTitle)+'</b><p>Your deposit requests will appear here after submission.</p></div>';
+  return;
+ }
+ target.innerHTML='<div class="tx-list">'+rows.map(r=>{
+  const requestType=String(r.request_type||'').toLowerCase();
+  const rawStatus=String(r.status||'pending').toLowerCase();
+  const isWithdraw=requestType.includes('withdraw');
+  const isCompletedWithdraw=isWithdraw&&['approved','paid','complete','completed'].includes(rawStatus);
+  const status=requestType==='earning'?'COMPLETE':isCompletedWithdraw?'PAID':requestStatusLabel(r.status);
+  const color=status==='APPROVED'||status==='COMPLETE'||status==='PAID'?'#237a3b':status==='REJECTED'?'#b54747':'#9a7418';
+  const tx=String(r.txid||'');
+  const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';
+  const amount=Number(r.amount_usdt||0).toFixed(2);
+  return '<div class="tx-item"><div><strong style="display:flex;align-items:center;gap:5px">'+escapeGardenText(r.request_type==='deposit'?'Deposit':r.request_type==='withdraw'?'Withdrawal':'Daily Check-in')+' · <svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg> $'+amount+'</strong><small>'+escapeGardenText(formatGardenDate(r.created_at))+'</small><small>'+escapeGardenText(r.request_type==='earning'?(r.description||'Daily Check-in reward'):'')+'</small></div><strong style="color:'+color+'">'+status+'</strong></div>';
+ }).join('')+'</div>';
+}
+function openDepositModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('depositOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeDepositModal(){document.getElementById('depositOverlay').classList.remove('open');document.body.style.overflow='';}
+async function copyDepositAddress(){const btn=document.querySelector('#depositOverlay .tx-filter');const status=document.getElementById('depositStatus');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(KING_GARDEN_DEPOSIT_ADDRESS);}else{const input=document.getElementById('depositAddressInput');input.focus();input.select();if(!document.execCommand('copy'))throw new Error('Copy failed');}if(status)status.textContent='Address copied successfully!';if(btn){const original=btn.textContent;btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent=original;btn.classList.remove('copied');},1800);}}catch(e){if(status)status.textContent='Could not copy. Please copy the address manually.';}}
+async function submitDepositRequest(){const amountInput=document.getElementById('depositAmount');const txInput=document.getElementById('depositTxid');const status=document.getElementById('depositStatus');const btn=document.getElementById('submitDepositBtn');const amount=Number(amountInput.value);const txid=txInput.value.trim();const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}if(!Number.isFinite(amount)||amount<1||!/^\d+(?:\.\d{1,6})?$/.test(amountInput.value.trim())){status.textContent='Enter a valid amount (minimum 1 USDT, up to 6 decimals).';return;}if(!txid||txid.length>200){status.textContent='Enter your TXID (maximum 200 characters). Admin will verify it manually.';return;}btn.disabled=true;btn.textContent='Submitting...';status.textContent='Submitting your request securely...';try{const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/deposit-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount,txid})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit deposit request');status.innerHTML='<div role="status" style="display:flex;align-items:center;gap:9px;padding:12px;background:#eaf7e9;border:1px solid #bfe2bd;border-radius:12px;color:#237a3b;font-size:12px;font-weight:800"><span style="width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#2f9b4b;color:#fff;display:grid;place-items:center;font-size:16px">✓</span><span>Deposit Request Sent Successfully!<small style="display:block;font-size:10px;font-weight:600;color:#55745a;margin-top:3px">Your request is Pending admin verification.</small></span></div>';amountInput.value='';txInput.value='';btn.textContent='Request submitted';}catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit deposit request';}}
+
+function openWithdrawModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('withdrawOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeWithdrawModal(){document.getElementById('withdrawOverlay').classList.remove('open');document.body.style.overflow='';}
+async function submitWithdrawRequest(){
+ const amountInput=document.getElementById('withdrawAmount'),walletInput=document.getElementById('withdrawWallet'),status=document.getElementById('withdrawStatus'),btn=document.getElementById('submitWithdrawBtn');
+ const amountText=amountInput.value.trim(),amount=Number(amountText),wallet=walletInput.value.trim(),tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}
+ if(!/^\d+(?:\.\d{1,6})?$/.test(amountText)||!Number.isFinite(amount)||amount<3){status.textContent='Minimum withdrawal is 3 USDT. Enter a valid amount.';return;}
+ if(wallet.length<20||wallet.length>200){status.textContent='Enter a valid USDT BEP20 wallet address.';return;}
+ btn.disabled=true;btn.textContent='Submitting…';status.textContent='Submitting your request securely…';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/withdraw-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount:amountText,wallet_address:wallet})});
+  const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit withdrawal request');
+  status.textContent='Withdrawal request submitted. Status: Pending admin review.';amountInput.value='';walletInput.value='';
+  if(window.KING_GARDEN_USER){const current=Number(window.KING_GARDEN_USER.balance_usdt)||0;const next=Math.max(0,current-amount);window.KING_GARDEN_USER.balance_usdt=next;['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=next.toFixed(2);});}
+  await loadWalletHistory();btn.textContent='Request submitted';
+ }catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit withdrawal request';}
+}
+function copyReferralLink(){const input=document.getElementById('referralLinkInput');if(!input||!input.value||input.value.startsWith('Connect Telegram'))return;const button=document.getElementById('copyReferralLink');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(()=>{if(button){button.textContent='Copied!';setTimeout(()=>button.textContent='Copy referral link',1600);}}).catch(()=>{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';});}else{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';}}
+async function connectTelegramAccount(){
+ const status=document.getElementById('loginStatus');
+ const name=document.getElementById('gardenUserName');
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){
+  if(status)status.textContent='Open this Mini App from Telegram to connect your account.';
+  return;
+ }
+ tg.ready();
+ try{tg.expand();}catch(e){}
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/telegram-auth',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Telegram login failed');
+  const user=result.user;
+  if(name)name.textContent=[user.first_name,user.last_name].filter(Boolean).join(' ')||'Garden Member';
+  const balance=Number(user.balance_usdt);
+  const formattedBalance=Number.isFinite(balance)?balance.toFixed(2):'0.00';
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formattedBalance;});
+  if(status)status.textContent='Telegram account connected';
+  const referralCount=Math.max(0,Number(user.referral_count)||0);
+  const referralInput=document.getElementById('referralLinkInput');
+  const copyButton=document.getElementById('copyReferralLink');
+  if(referralInput&&user.referral_link)referralInput.value=user.referral_link;
+  if(copyButton)copyButton.disabled=!user.referral_link;
+  ['homeReferralCount','totalReferralCount'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=String(referralCount);});
+  updateReferralProgress(referralCount);
+  window.KING_GARDEN_USER=user;
+  loadWalletHistory();
+  loadGardenPackages();
+ }catch(error){
+  console.error('Telegram login:',error);
+  if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
+ }
+}
+connectTelegramAccount();
+async function refreshWalletHistory(){const button=document.getElementById('refreshWalletHistoryBtn');if(button&&button.disabled)return;if(button){button.disabled=true;button.textContent='↻ Refreshing…';}try{await loadWalletHistory();}finally{if(button){button.disabled=false;button.textContent='↻ Refresh';}}}
+async function loadWalletHistory(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ const target=document.getElementById('walletRecentTransactions');
+ if(!tg||!tg.initData){
+  if(target)target.innerHTML='<div class="tx-empty"><b>Open from Telegram</b><p>Sign in to view your deposit history.</p></div>';
+  return;
+ }
+ if(target)target.innerHTML='<div class="card empty"><b>Loading transactions…</b></div>';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/wallet-history',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Could not load history');
+  window.KING_GARDEN_REQUESTS=Array.isArray(result.requests)?result.requests:[];
+  const totalDeposits=Number(result.total_deposits_usdt)||0;
+  const totalWithdrawals=Number(result.total_withdrawals_usdt)||0;
+  const depositTotalEl=document.getElementById('walletTotalDeposits');
+  const withdrawalTotalEl=document.getElementById('walletTotalWithdrawals');
+  if(depositTotalEl)depositTotalEl.textContent='$'+totalDeposits.toFixed(2);
+  if(withdrawalTotalEl)withdrawalTotalEl.textContent='$'+totalWithdrawals.toFixed(2);
+  renderRequestList('walletRecentTransactions',window.KING_GARDEN_REQUESTS.slice(0,5),'No transactions yet');
+  const active=document.querySelector('#txOverlay .tx-filter.active');
+  if(active)filterTransactions(active.dataset.filter||'all',active);
+ }catch(error){
+  console.error('Wallet history:',error);
+  if(target)target.innerHTML='<div class="tx-empty"><b>Could not load history</b><p>Please tap Refresh to try again.</p></div>';
+ }
+}
+
+</script></body></html>+cap.toFixed(2)+'</b></div></div><p style="margin-top:10px;font-size:11px;color:var(--muted)">'+state+'</p><button class="widebtn" type="button" '+(claimReady?'':'disabled style="opacity:.55"')+' onclick="claimGardenPackage(\''+p.id+'\')">'+(claimReady?'Claim funded reward':'Reward unavailable')+'</button></div>';
+ }).join('');
+}
+async function loadGardenPackages(){
+ const target=document.getElementById('gardenUserPackages');
+ if(target)target.innerHTML='<div class="card empty"><b>Loading packages…</b></div>';
+ try{
+  const result=await callGardenPackageApi({action:'list'});
+  KING_GARDEN_PACKAGE_DATA=Array.isArray(result.packages)?result.packages:[];
+  KING_GARDEN_USER_PACKAGES=Array.isArray(result.user_packages)?result.user_packages:[];
+  KING_GARDEN_REWARD_RESERVE=Number(result.reward_reserve_usdt)||0;
+  const balance=Number(result.balance_usdt)||0;
+  if(window.KING_GARDEN_USER)window.KING_GARDEN_USER.balance_usdt=balance;
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=balance.toFixed(2);});
+  document.querySelectorAll('.package-buy-btn').forEach(btn=>{
+   const item=KING_GARDEN_PACKAGE_DATA.find(p=>p.name===btn.dataset.packageName);
+   if(item){btn.dataset.packageId=item.id;btn.disabled=false;btn.textContent='Buy for {document.querySelectorAll('#txOverlay .tx-filter').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const rows=(window.KING_GARDEN_REQUESTS||[]).filter(r=>type==='all'||(type==='deposit'&&r.request_type==='deposit')||(type==='withdraw'&&r.request_type==='withdraw')||(type==='earning'&&r.request_type==='earning'));renderRequestList('txContent',rows,'No transactions yet');}
+
+const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
+function escapeGardenText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatGardenDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString();}
+function requestStatusLabel(status){const x=String(status||'pending').toLowerCase();return x==='approved'?'APPROVED':x==='rejected'?'REJECTED':'PENDING';}
+function renderRequestList(targetId,rows,emptyTitle){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ if(!rows.length){
+  target.innerHTML='<div class="tx-empty"><b>'+escapeGardenText(emptyTitle)+'</b><p>Your deposit requests will appear here after submission.</p></div>';
+  return;
+ }
+ target.innerHTML='<div class="tx-list">'+rows.map(r=>{
+  const requestType=String(r.request_type||'').toLowerCase();
+  const rawStatus=String(r.status||'pending').toLowerCase();
+  const isWithdraw=requestType.includes('withdraw');
+  const isCompletedWithdraw=isWithdraw&&['approved','paid','complete','completed'].includes(rawStatus);
+  const status=requestType==='earning'?'COMPLETE':isCompletedWithdraw?'PAID':requestStatusLabel(r.status);
+  const color=status==='APPROVED'||status==='COMPLETE'||status==='PAID'?'#237a3b':status==='REJECTED'?'#b54747':'#9a7418';
+  const tx=String(r.txid||'');
+  const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';
+  const amount=Number(r.amount_usdt||0).toFixed(2);
+  return '<div class="tx-item"><div><strong style="display:flex;align-items:center;gap:5px">'+escapeGardenText(r.request_type==='deposit'?'Deposit':r.request_type==='withdraw'?'Withdrawal':'Daily Check-in')+' · <svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg> $'+amount+'</strong><small>'+escapeGardenText(formatGardenDate(r.created_at))+'</small><small>'+escapeGardenText(r.request_type==='earning'?(r.description||'Daily Check-in reward'):'')+'</small></div><strong style="color:'+color+'">'+status+'</strong></div>';
+ }).join('')+'</div>';
+}
+function openDepositModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('depositOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeDepositModal(){document.getElementById('depositOverlay').classList.remove('open');document.body.style.overflow='';}
+async function copyDepositAddress(){const btn=document.querySelector('#depositOverlay .tx-filter');const status=document.getElementById('depositStatus');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(KING_GARDEN_DEPOSIT_ADDRESS);}else{const input=document.getElementById('depositAddressInput');input.focus();input.select();if(!document.execCommand('copy'))throw new Error('Copy failed');}if(status)status.textContent='Address copied successfully!';if(btn){const original=btn.textContent;btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent=original;btn.classList.remove('copied');},1800);}}catch(e){if(status)status.textContent='Could not copy. Please copy the address manually.';}}
+async function submitDepositRequest(){const amountInput=document.getElementById('depositAmount');const txInput=document.getElementById('depositTxid');const status=document.getElementById('depositStatus');const btn=document.getElementById('submitDepositBtn');const amount=Number(amountInput.value);const txid=txInput.value.trim();const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}if(!Number.isFinite(amount)||amount<1||!/^\d+(?:\.\d{1,6})?$/.test(amountInput.value.trim())){status.textContent='Enter a valid amount (minimum 1 USDT, up to 6 decimals).';return;}if(!txid||txid.length>200){status.textContent='Enter your TXID (maximum 200 characters). Admin will verify it manually.';return;}btn.disabled=true;btn.textContent='Submitting...';status.textContent='Submitting your request securely...';try{const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/deposit-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount,txid})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit deposit request');status.innerHTML='<div role="status" style="display:flex;align-items:center;gap:9px;padding:12px;background:#eaf7e9;border:1px solid #bfe2bd;border-radius:12px;color:#237a3b;font-size:12px;font-weight:800"><span style="width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#2f9b4b;color:#fff;display:grid;place-items:center;font-size:16px">✓</span><span>Deposit Request Sent Successfully!<small style="display:block;font-size:10px;font-weight:600;color:#55745a;margin-top:3px">Your request is Pending admin verification.</small></span></div>';amountInput.value='';txInput.value='';btn.textContent='Request submitted';}catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit deposit request';}}
+
+function openWithdrawModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('withdrawOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeWithdrawModal(){document.getElementById('withdrawOverlay').classList.remove('open');document.body.style.overflow='';}
+async function submitWithdrawRequest(){
+ const amountInput=document.getElementById('withdrawAmount'),walletInput=document.getElementById('withdrawWallet'),status=document.getElementById('withdrawStatus'),btn=document.getElementById('submitWithdrawBtn');
+ const amountText=amountInput.value.trim(),amount=Number(amountText),wallet=walletInput.value.trim(),tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}
+ if(!/^\d+(?:\.\d{1,6})?$/.test(amountText)||!Number.isFinite(amount)||amount<3){status.textContent='Minimum withdrawal is 3 USDT. Enter a valid amount.';return;}
+ if(wallet.length<20||wallet.length>200){status.textContent='Enter a valid USDT BEP20 wallet address.';return;}
+ btn.disabled=true;btn.textContent='Submitting…';status.textContent='Submitting your request securely…';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/withdraw-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount:amountText,wallet_address:wallet})});
+  const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit withdrawal request');
+  status.textContent='Withdrawal request submitted. Status: Pending admin review.';amountInput.value='';walletInput.value='';
+  if(window.KING_GARDEN_USER){const current=Number(window.KING_GARDEN_USER.balance_usdt)||0;const next=Math.max(0,current-amount);window.KING_GARDEN_USER.balance_usdt=next;['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=next.toFixed(2);});}
+  await loadWalletHistory();btn.textContent='Request submitted';
+ }catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit withdrawal request';}
+}
+function copyReferralLink(){const input=document.getElementById('referralLinkInput');if(!input||!input.value||input.value.startsWith('Connect Telegram'))return;const button=document.getElementById('copyReferralLink');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(()=>{if(button){button.textContent='Copied!';setTimeout(()=>button.textContent='Copy referral link',1600);}}).catch(()=>{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';});}else{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';}}
+async function connectTelegramAccount(){
+ const status=document.getElementById('loginStatus');
+ const name=document.getElementById('gardenUserName');
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){
+  if(status)status.textContent='Open this Mini App from Telegram to connect your account.';
+  return;
+ }
+ tg.ready();
+ try{tg.expand();}catch(e){}
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/telegram-auth',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Telegram login failed');
+  const user=result.user;
+  if(name)name.textContent=[user.first_name,user.last_name].filter(Boolean).join(' ')||'Garden Member';
+  const balance=Number(user.balance_usdt);
+  const formattedBalance=Number.isFinite(balance)?balance.toFixed(2):'0.00';
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formattedBalance;});
+  if(status)status.textContent='Telegram account connected';
+  const referralCount=Math.max(0,Number(user.referral_count)||0);
+  const referralInput=document.getElementById('referralLinkInput');
+  const copyButton=document.getElementById('copyReferralLink');
+  if(referralInput&&user.referral_link)referralInput.value=user.referral_link;
+  if(copyButton)copyButton.disabled=!user.referral_link;
+  ['homeReferralCount','totalReferralCount'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=String(referralCount);});
+  updateReferralProgress(referralCount);
+  window.KING_GARDEN_USER=user;
+  loadWalletHistory();
+  loadGardenPackages();
+ }catch(error){
+  console.error('Telegram login:',error);
+  if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
+ }
+}
+connectTelegramAccount();
+async function refreshWalletHistory(){const button=document.getElementById('refreshWalletHistoryBtn');if(button&&button.disabled)return;if(button){button.disabled=true;button.textContent='↻ Refreshing…';}try{await loadWalletHistory();}finally{if(button){button.disabled=false;button.textContent='↻ Refresh';}}}
+async function loadWalletHistory(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ const target=document.getElementById('walletRecentTransactions');
+ if(!tg||!tg.initData){
+  if(target)target.innerHTML='<div class="tx-empty"><b>Open from Telegram</b><p>Sign in to view your deposit history.</p></div>';
+  return;
+ }
+ if(target)target.innerHTML='<div class="card empty"><b>Loading transactions…</b></div>';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/wallet-history',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Could not load history');
+  window.KING_GARDEN_REQUESTS=Array.isArray(result.requests)?result.requests:[];
+  const totalDeposits=Number(result.total_deposits_usdt)||0;
+  const totalWithdrawals=Number(result.total_withdrawals_usdt)||0;
+  const depositTotalEl=document.getElementById('walletTotalDeposits');
+  const withdrawalTotalEl=document.getElementById('walletTotalWithdrawals');
+  if(depositTotalEl)depositTotalEl.textContent='$'+totalDeposits.toFixed(2);
+  if(withdrawalTotalEl)withdrawalTotalEl.textContent='$'+totalWithdrawals.toFixed(2);
+  renderRequestList('walletRecentTransactions',window.KING_GARDEN_REQUESTS.slice(0,5),'No transactions yet');
+  const active=document.querySelector('#txOverlay .tx-filter.active');
+  if(active)filterTransactions(active.dataset.filter||'all',active);
+ }catch(error){
+  console.error('Wallet history:',error);
+  if(target)target.innerHTML='<div class="tx-empty"><b>Could not load history</b><p>Please tap Refresh to try again.</p></div>';
+ }
+}
+
+</script></body></html>+Number(item.price_usdt).toFixed(2);}
+   else{btn.disabled=true;btn.textContent='Unavailable';}
+  });
+  const notice=document.getElementById('packageRewardNotice');
+  if(notice)notice.textContent=KING_GARDEN_REWARD_RESERVE>0?'Daily reward amounts are maximum caps, not guaranteed returns. Payouts are limited by the funded reward reserve and its daily release budget. Current reward reserve: {document.querySelectorAll('#txOverlay .tx-filter').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const rows=(window.KING_GARDEN_REQUESTS||[]).filter(r=>type==='all'||(type==='deposit'&&r.request_type==='deposit')||(type==='withdraw'&&r.request_type==='withdraw')||(type==='earning'&&r.request_type==='earning'));renderRequestList('txContent',rows,'No transactions yet');}
+
+const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
+function escapeGardenText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatGardenDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString();}
+function requestStatusLabel(status){const x=String(status||'pending').toLowerCase();return x==='approved'?'APPROVED':x==='rejected'?'REJECTED':'PENDING';}
+function renderRequestList(targetId,rows,emptyTitle){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ if(!rows.length){
+  target.innerHTML='<div class="tx-empty"><b>'+escapeGardenText(emptyTitle)+'</b><p>Your deposit requests will appear here after submission.</p></div>';
+  return;
+ }
+ target.innerHTML='<div class="tx-list">'+rows.map(r=>{
+  const requestType=String(r.request_type||'').toLowerCase();
+  const rawStatus=String(r.status||'pending').toLowerCase();
+  const isWithdraw=requestType.includes('withdraw');
+  const isCompletedWithdraw=isWithdraw&&['approved','paid','complete','completed'].includes(rawStatus);
+  const status=requestType==='earning'?'COMPLETE':isCompletedWithdraw?'PAID':requestStatusLabel(r.status);
+  const color=status==='APPROVED'||status==='COMPLETE'||status==='PAID'?'#237a3b':status==='REJECTED'?'#b54747':'#9a7418';
+  const tx=String(r.txid||'');
+  const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';
+  const amount=Number(r.amount_usdt||0).toFixed(2);
+  return '<div class="tx-item"><div><strong style="display:flex;align-items:center;gap:5px">'+escapeGardenText(r.request_type==='deposit'?'Deposit':r.request_type==='withdraw'?'Withdrawal':'Daily Check-in')+' · <svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg> $'+amount+'</strong><small>'+escapeGardenText(formatGardenDate(r.created_at))+'</small><small>'+escapeGardenText(r.request_type==='earning'?(r.description||'Daily Check-in reward'):'')+'</small></div><strong style="color:'+color+'">'+status+'</strong></div>';
+ }).join('')+'</div>';
+}
+function openDepositModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('depositOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeDepositModal(){document.getElementById('depositOverlay').classList.remove('open');document.body.style.overflow='';}
+async function copyDepositAddress(){const btn=document.querySelector('#depositOverlay .tx-filter');const status=document.getElementById('depositStatus');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(KING_GARDEN_DEPOSIT_ADDRESS);}else{const input=document.getElementById('depositAddressInput');input.focus();input.select();if(!document.execCommand('copy'))throw new Error('Copy failed');}if(status)status.textContent='Address copied successfully!';if(btn){const original=btn.textContent;btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent=original;btn.classList.remove('copied');},1800);}}catch(e){if(status)status.textContent='Could not copy. Please copy the address manually.';}}
+async function submitDepositRequest(){const amountInput=document.getElementById('depositAmount');const txInput=document.getElementById('depositTxid');const status=document.getElementById('depositStatus');const btn=document.getElementById('submitDepositBtn');const amount=Number(amountInput.value);const txid=txInput.value.trim();const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}if(!Number.isFinite(amount)||amount<1||!/^\d+(?:\.\d{1,6})?$/.test(amountInput.value.trim())){status.textContent='Enter a valid amount (minimum 1 USDT, up to 6 decimals).';return;}if(!txid||txid.length>200){status.textContent='Enter your TXID (maximum 200 characters). Admin will verify it manually.';return;}btn.disabled=true;btn.textContent='Submitting...';status.textContent='Submitting your request securely...';try{const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/deposit-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount,txid})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit deposit request');status.innerHTML='<div role="status" style="display:flex;align-items:center;gap:9px;padding:12px;background:#eaf7e9;border:1px solid #bfe2bd;border-radius:12px;color:#237a3b;font-size:12px;font-weight:800"><span style="width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#2f9b4b;color:#fff;display:grid;place-items:center;font-size:16px">✓</span><span>Deposit Request Sent Successfully!<small style="display:block;font-size:10px;font-weight:600;color:#55745a;margin-top:3px">Your request is Pending admin verification.</small></span></div>';amountInput.value='';txInput.value='';btn.textContent='Request submitted';}catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit deposit request';}}
+
+function openWithdrawModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('withdrawOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeWithdrawModal(){document.getElementById('withdrawOverlay').classList.remove('open');document.body.style.overflow='';}
+async function submitWithdrawRequest(){
+ const amountInput=document.getElementById('withdrawAmount'),walletInput=document.getElementById('withdrawWallet'),status=document.getElementById('withdrawStatus'),btn=document.getElementById('submitWithdrawBtn');
+ const amountText=amountInput.value.trim(),amount=Number(amountText),wallet=walletInput.value.trim(),tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}
+ if(!/^\d+(?:\.\d{1,6})?$/.test(amountText)||!Number.isFinite(amount)||amount<3){status.textContent='Minimum withdrawal is 3 USDT. Enter a valid amount.';return;}
+ if(wallet.length<20||wallet.length>200){status.textContent='Enter a valid USDT BEP20 wallet address.';return;}
+ btn.disabled=true;btn.textContent='Submitting…';status.textContent='Submitting your request securely…';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/withdraw-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount:amountText,wallet_address:wallet})});
+  const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit withdrawal request');
+  status.textContent='Withdrawal request submitted. Status: Pending admin review.';amountInput.value='';walletInput.value='';
+  if(window.KING_GARDEN_USER){const current=Number(window.KING_GARDEN_USER.balance_usdt)||0;const next=Math.max(0,current-amount);window.KING_GARDEN_USER.balance_usdt=next;['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=next.toFixed(2);});}
+  await loadWalletHistory();btn.textContent='Request submitted';
+ }catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit withdrawal request';}
+}
+function copyReferralLink(){const input=document.getElementById('referralLinkInput');if(!input||!input.value||input.value.startsWith('Connect Telegram'))return;const button=document.getElementById('copyReferralLink');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(()=>{if(button){button.textContent='Copied!';setTimeout(()=>button.textContent='Copy referral link',1600);}}).catch(()=>{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';});}else{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';}}
+async function connectTelegramAccount(){
+ const status=document.getElementById('loginStatus');
+ const name=document.getElementById('gardenUserName');
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){
+  if(status)status.textContent='Open this Mini App from Telegram to connect your account.';
+  return;
+ }
+ tg.ready();
+ try{tg.expand();}catch(e){}
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/telegram-auth',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Telegram login failed');
+  const user=result.user;
+  if(name)name.textContent=[user.first_name,user.last_name].filter(Boolean).join(' ')||'Garden Member';
+  const balance=Number(user.balance_usdt);
+  const formattedBalance=Number.isFinite(balance)?balance.toFixed(2):'0.00';
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formattedBalance;});
+  if(status)status.textContent='Telegram account connected';
+  const referralCount=Math.max(0,Number(user.referral_count)||0);
+  const referralInput=document.getElementById('referralLinkInput');
+  const copyButton=document.getElementById('copyReferralLink');
+  if(referralInput&&user.referral_link)referralInput.value=user.referral_link;
+  if(copyButton)copyButton.disabled=!user.referral_link;
+  ['homeReferralCount','totalReferralCount'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=String(referralCount);});
+  updateReferralProgress(referralCount);
+  window.KING_GARDEN_USER=user;
+  loadWalletHistory();
+  loadGardenPackages();
+ }catch(error){
+  console.error('Telegram login:',error);
+  if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
+ }
+}
+connectTelegramAccount();
+async function refreshWalletHistory(){const button=document.getElementById('refreshWalletHistoryBtn');if(button&&button.disabled)return;if(button){button.disabled=true;button.textContent='↻ Refreshing…';}try{await loadWalletHistory();}finally{if(button){button.disabled=false;button.textContent='↻ Refresh';}}}
+async function loadWalletHistory(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ const target=document.getElementById('walletRecentTransactions');
+ if(!tg||!tg.initData){
+  if(target)target.innerHTML='<div class="tx-empty"><b>Open from Telegram</b><p>Sign in to view your deposit history.</p></div>';
+  return;
+ }
+ if(target)target.innerHTML='<div class="card empty"><b>Loading transactions…</b></div>';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/wallet-history',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Could not load history');
+  window.KING_GARDEN_REQUESTS=Array.isArray(result.requests)?result.requests:[];
+  const totalDeposits=Number(result.total_deposits_usdt)||0;
+  const totalWithdrawals=Number(result.total_withdrawals_usdt)||0;
+  const depositTotalEl=document.getElementById('walletTotalDeposits');
+  const withdrawalTotalEl=document.getElementById('walletTotalWithdrawals');
+  if(depositTotalEl)depositTotalEl.textContent='$'+totalDeposits.toFixed(2);
+  if(withdrawalTotalEl)withdrawalTotalEl.textContent='$'+totalWithdrawals.toFixed(2);
+  renderRequestList('walletRecentTransactions',window.KING_GARDEN_REQUESTS.slice(0,5),'No transactions yet');
+  const active=document.querySelector('#txOverlay .tx-filter.active');
+  if(active)filterTransactions(active.dataset.filter||'all',active);
+ }catch(error){
+  console.error('Wallet history:',error);
+  if(target)target.innerHTML='<div class="tx-empty"><b>Could not load history</b><p>Please tap Refresh to try again.</p></div>';
+ }
+}
+
+</script></body></html>+KING_GARDEN_REWARD_RESERVE.toFixed(2)+' USDT.':'Daily reward amounts are maximum caps, not guaranteed returns. The reward reserve is currently $0.00, so reward claims are paused until real funds are added. Package purchases use your available USDT wallet balance.';
+  renderGardenUserPackages();
+ }catch(error){
+  console.error('Package load:',error);
+  if(target)target.innerHTML='<div class="card empty"><b>Could not load packages</b><p>'+escapeGardenText(error.message)+'</p></div>';
+  document.querySelectorAll('.package-buy-btn').forEach(btn=>{btn.disabled=true;});
+ }
+}
+async function buyGardenPackage(name){
+ const btn=Array.from(document.querySelectorAll('.package-buy-btn')).find(b=>b.dataset.packageName===name);
+ const item=KING_GARDEN_PACKAGE_DATA.find(p=>p.name===name);
+ if(!btn||!item){alert('Package information is not ready. Please refresh.');return;}
+ const price=Number(item.price_usdt)||0;
+ if(!confirm('Buy '+name+' for {document.querySelectorAll('#txOverlay .tx-filter').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const rows=(window.KING_GARDEN_REQUESTS||[]).filter(r=>type==='all'||(type==='deposit'&&r.request_type==='deposit')||(type==='withdraw'&&r.request_type==='withdraw')||(type==='earning'&&r.request_type==='earning'));renderRequestList('txContent',rows,'No transactions yet');}
+
+const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
+function escapeGardenText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatGardenDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString();}
+function requestStatusLabel(status){const x=String(status||'pending').toLowerCase();return x==='approved'?'APPROVED':x==='rejected'?'REJECTED':'PENDING';}
+function renderRequestList(targetId,rows,emptyTitle){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ if(!rows.length){
+  target.innerHTML='<div class="tx-empty"><b>'+escapeGardenText(emptyTitle)+'</b><p>Your deposit requests will appear here after submission.</p></div>';
+  return;
+ }
+ target.innerHTML='<div class="tx-list">'+rows.map(r=>{
+  const requestType=String(r.request_type||'').toLowerCase();
+  const rawStatus=String(r.status||'pending').toLowerCase();
+  const isWithdraw=requestType.includes('withdraw');
+  const isCompletedWithdraw=isWithdraw&&['approved','paid','complete','completed'].includes(rawStatus);
+  const status=requestType==='earning'?'COMPLETE':isCompletedWithdraw?'PAID':requestStatusLabel(r.status);
+  const color=status==='APPROVED'||status==='COMPLETE'||status==='PAID'?'#237a3b':status==='REJECTED'?'#b54747':'#9a7418';
+  const tx=String(r.txid||'');
+  const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';
+  const amount=Number(r.amount_usdt||0).toFixed(2);
+  return '<div class="tx-item"><div><strong style="display:flex;align-items:center;gap:5px">'+escapeGardenText(r.request_type==='deposit'?'Deposit':r.request_type==='withdraw'?'Withdrawal':'Daily Check-in')+' · <svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg> $'+amount+'</strong><small>'+escapeGardenText(formatGardenDate(r.created_at))+'</small><small>'+escapeGardenText(r.request_type==='earning'?(r.description||'Daily Check-in reward'):'')+'</small></div><strong style="color:'+color+'">'+status+'</strong></div>';
+ }).join('')+'</div>';
+}
+function openDepositModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('depositOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeDepositModal(){document.getElementById('depositOverlay').classList.remove('open');document.body.style.overflow='';}
+async function copyDepositAddress(){const btn=document.querySelector('#depositOverlay .tx-filter');const status=document.getElementById('depositStatus');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(KING_GARDEN_DEPOSIT_ADDRESS);}else{const input=document.getElementById('depositAddressInput');input.focus();input.select();if(!document.execCommand('copy'))throw new Error('Copy failed');}if(status)status.textContent='Address copied successfully!';if(btn){const original=btn.textContent;btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent=original;btn.classList.remove('copied');},1800);}}catch(e){if(status)status.textContent='Could not copy. Please copy the address manually.';}}
+async function submitDepositRequest(){const amountInput=document.getElementById('depositAmount');const txInput=document.getElementById('depositTxid');const status=document.getElementById('depositStatus');const btn=document.getElementById('submitDepositBtn');const amount=Number(amountInput.value);const txid=txInput.value.trim();const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}if(!Number.isFinite(amount)||amount<1||!/^\d+(?:\.\d{1,6})?$/.test(amountInput.value.trim())){status.textContent='Enter a valid amount (minimum 1 USDT, up to 6 decimals).';return;}if(!txid||txid.length>200){status.textContent='Enter your TXID (maximum 200 characters). Admin will verify it manually.';return;}btn.disabled=true;btn.textContent='Submitting...';status.textContent='Submitting your request securely...';try{const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/deposit-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount,txid})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit deposit request');status.innerHTML='<div role="status" style="display:flex;align-items:center;gap:9px;padding:12px;background:#eaf7e9;border:1px solid #bfe2bd;border-radius:12px;color:#237a3b;font-size:12px;font-weight:800"><span style="width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#2f9b4b;color:#fff;display:grid;place-items:center;font-size:16px">✓</span><span>Deposit Request Sent Successfully!<small style="display:block;font-size:10px;font-weight:600;color:#55745a;margin-top:3px">Your request is Pending admin verification.</small></span></div>';amountInput.value='';txInput.value='';btn.textContent='Request submitted';}catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit deposit request';}}
+
+function openWithdrawModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('withdrawOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeWithdrawModal(){document.getElementById('withdrawOverlay').classList.remove('open');document.body.style.overflow='';}
+async function submitWithdrawRequest(){
+ const amountInput=document.getElementById('withdrawAmount'),walletInput=document.getElementById('withdrawWallet'),status=document.getElementById('withdrawStatus'),btn=document.getElementById('submitWithdrawBtn');
+ const amountText=amountInput.value.trim(),amount=Number(amountText),wallet=walletInput.value.trim(),tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}
+ if(!/^\d+(?:\.\d{1,6})?$/.test(amountText)||!Number.isFinite(amount)||amount<3){status.textContent='Minimum withdrawal is 3 USDT. Enter a valid amount.';return;}
+ if(wallet.length<20||wallet.length>200){status.textContent='Enter a valid USDT BEP20 wallet address.';return;}
+ btn.disabled=true;btn.textContent='Submitting…';status.textContent='Submitting your request securely…';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/withdraw-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount:amountText,wallet_address:wallet})});
+  const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit withdrawal request');
+  status.textContent='Withdrawal request submitted. Status: Pending admin review.';amountInput.value='';walletInput.value='';
+  if(window.KING_GARDEN_USER){const current=Number(window.KING_GARDEN_USER.balance_usdt)||0;const next=Math.max(0,current-amount);window.KING_GARDEN_USER.balance_usdt=next;['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=next.toFixed(2);});}
+  await loadWalletHistory();btn.textContent='Request submitted';
+ }catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit withdrawal request';}
+}
+function copyReferralLink(){const input=document.getElementById('referralLinkInput');if(!input||!input.value||input.value.startsWith('Connect Telegram'))return;const button=document.getElementById('copyReferralLink');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(()=>{if(button){button.textContent='Copied!';setTimeout(()=>button.textContent='Copy referral link',1600);}}).catch(()=>{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';});}else{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';}}
+async function connectTelegramAccount(){
+ const status=document.getElementById('loginStatus');
+ const name=document.getElementById('gardenUserName');
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){
+  if(status)status.textContent='Open this Mini App from Telegram to connect your account.';
+  return;
+ }
+ tg.ready();
+ try{tg.expand();}catch(e){}
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/telegram-auth',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Telegram login failed');
+  const user=result.user;
+  if(name)name.textContent=[user.first_name,user.last_name].filter(Boolean).join(' ')||'Garden Member';
+  const balance=Number(user.balance_usdt);
+  const formattedBalance=Number.isFinite(balance)?balance.toFixed(2):'0.00';
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formattedBalance;});
+  if(status)status.textContent='Telegram account connected';
+  const referralCount=Math.max(0,Number(user.referral_count)||0);
+  const referralInput=document.getElementById('referralLinkInput');
+  const copyButton=document.getElementById('copyReferralLink');
+  if(referralInput&&user.referral_link)referralInput.value=user.referral_link;
+  if(copyButton)copyButton.disabled=!user.referral_link;
+  ['homeReferralCount','totalReferralCount'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=String(referralCount);});
+  updateReferralProgress(referralCount);
+  window.KING_GARDEN_USER=user;
+  loadWalletHistory();
+  loadGardenPackages();
+ }catch(error){
+  console.error('Telegram login:',error);
+  if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
+ }
+}
+connectTelegramAccount();
+async function refreshWalletHistory(){const button=document.getElementById('refreshWalletHistoryBtn');if(button&&button.disabled)return;if(button){button.disabled=true;button.textContent='↻ Refreshing…';}try{await loadWalletHistory();}finally{if(button){button.disabled=false;button.textContent='↻ Refresh';}}}
+async function loadWalletHistory(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ const target=document.getElementById('walletRecentTransactions');
+ if(!tg||!tg.initData){
+  if(target)target.innerHTML='<div class="tx-empty"><b>Open from Telegram</b><p>Sign in to view your deposit history.</p></div>';
+  return;
+ }
+ if(target)target.innerHTML='<div class="card empty"><b>Loading transactions…</b></div>';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/wallet-history',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Could not load history');
+  window.KING_GARDEN_REQUESTS=Array.isArray(result.requests)?result.requests:[];
+  const totalDeposits=Number(result.total_deposits_usdt)||0;
+  const totalWithdrawals=Number(result.total_withdrawals_usdt)||0;
+  const depositTotalEl=document.getElementById('walletTotalDeposits');
+  const withdrawalTotalEl=document.getElementById('walletTotalWithdrawals');
+  if(depositTotalEl)depositTotalEl.textContent='$'+totalDeposits.toFixed(2);
+  if(withdrawalTotalEl)withdrawalTotalEl.textContent='$'+totalWithdrawals.toFixed(2);
+  renderRequestList('walletRecentTransactions',window.KING_GARDEN_REQUESTS.slice(0,5),'No transactions yet');
+  const active=document.querySelector('#txOverlay .tx-filter.active');
+  if(active)filterTransactions(active.dataset.filter||'all',active);
+ }catch(error){
+  console.error('Wallet history:',error);
+  if(target)target.innerHTML='<div class="tx-empty"><b>Could not load history</b><p>Please tap Refresh to try again.</p></div>';
+ }
+}
+
+</script></body></html>+price.toFixed(2)+' USDT from your wallet? This purchase is active for '+item.duration_days+' days. Daily rewards are variable and are not guaranteed.'))return;
+ btn.disabled=true;btn.textContent='Processing…';
+ try{
+  const result=await callGardenPackageApi({action:'purchase',package_id:item.id});
+  if(window.KING_GARDEN_USER)window.KING_GARDEN_USER.balance_usdt=Number(result.balance_usdt)||0;
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=(Number(result.balance_usdt)||0).toFixed(2);});
+  alert(name+' purchased successfully!');
+  await Promise.all([loadGardenPackages(),loadWalletHistory()]);
+ }catch(error){alert(error.message||'Package purchase failed.');btn.disabled=false;btn.textContent='Buy for {document.querySelectorAll('#txOverlay .tx-filter').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const rows=(window.KING_GARDEN_REQUESTS||[]).filter(r=>type==='all'||(type==='deposit'&&r.request_type==='deposit')||(type==='withdraw'&&r.request_type==='withdraw')||(type==='earning'&&r.request_type==='earning'));renderRequestList('txContent',rows,'No transactions yet');}
+
+const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
+function escapeGardenText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatGardenDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString();}
+function requestStatusLabel(status){const x=String(status||'pending').toLowerCase();return x==='approved'?'APPROVED':x==='rejected'?'REJECTED':'PENDING';}
+function renderRequestList(targetId,rows,emptyTitle){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ if(!rows.length){
+  target.innerHTML='<div class="tx-empty"><b>'+escapeGardenText(emptyTitle)+'</b><p>Your deposit requests will appear here after submission.</p></div>';
+  return;
+ }
+ target.innerHTML='<div class="tx-list">'+rows.map(r=>{
+  const requestType=String(r.request_type||'').toLowerCase();
+  const rawStatus=String(r.status||'pending').toLowerCase();
+  const isWithdraw=requestType.includes('withdraw');
+  const isCompletedWithdraw=isWithdraw&&['approved','paid','complete','completed'].includes(rawStatus);
+  const status=requestType==='earning'?'COMPLETE':isCompletedWithdraw?'PAID':requestStatusLabel(r.status);
+  const color=status==='APPROVED'||status==='COMPLETE'||status==='PAID'?'#237a3b':status==='REJECTED'?'#b54747':'#9a7418';
+  const tx=String(r.txid||'');
+  const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';
+  const amount=Number(r.amount_usdt||0).toFixed(2);
+  return '<div class="tx-item"><div><strong style="display:flex;align-items:center;gap:5px">'+escapeGardenText(r.request_type==='deposit'?'Deposit':r.request_type==='withdraw'?'Withdrawal':'Daily Check-in')+' · <svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg> $'+amount+'</strong><small>'+escapeGardenText(formatGardenDate(r.created_at))+'</small><small>'+escapeGardenText(r.request_type==='earning'?(r.description||'Daily Check-in reward'):'')+'</small></div><strong style="color:'+color+'">'+status+'</strong></div>';
+ }).join('')+'</div>';
+}
+function openDepositModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('depositOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeDepositModal(){document.getElementById('depositOverlay').classList.remove('open');document.body.style.overflow='';}
+async function copyDepositAddress(){const btn=document.querySelector('#depositOverlay .tx-filter');const status=document.getElementById('depositStatus');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(KING_GARDEN_DEPOSIT_ADDRESS);}else{const input=document.getElementById('depositAddressInput');input.focus();input.select();if(!document.execCommand('copy'))throw new Error('Copy failed');}if(status)status.textContent='Address copied successfully!';if(btn){const original=btn.textContent;btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent=original;btn.classList.remove('copied');},1800);}}catch(e){if(status)status.textContent='Could not copy. Please copy the address manually.';}}
+async function submitDepositRequest(){const amountInput=document.getElementById('depositAmount');const txInput=document.getElementById('depositTxid');const status=document.getElementById('depositStatus');const btn=document.getElementById('submitDepositBtn');const amount=Number(amountInput.value);const txid=txInput.value.trim();const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}if(!Number.isFinite(amount)||amount<1||!/^\d+(?:\.\d{1,6})?$/.test(amountInput.value.trim())){status.textContent='Enter a valid amount (minimum 1 USDT, up to 6 decimals).';return;}if(!txid||txid.length>200){status.textContent='Enter your TXID (maximum 200 characters). Admin will verify it manually.';return;}btn.disabled=true;btn.textContent='Submitting...';status.textContent='Submitting your request securely...';try{const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/deposit-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount,txid})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit deposit request');status.innerHTML='<div role="status" style="display:flex;align-items:center;gap:9px;padding:12px;background:#eaf7e9;border:1px solid #bfe2bd;border-radius:12px;color:#237a3b;font-size:12px;font-weight:800"><span style="width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#2f9b4b;color:#fff;display:grid;place-items:center;font-size:16px">✓</span><span>Deposit Request Sent Successfully!<small style="display:block;font-size:10px;font-weight:600;color:#55745a;margin-top:3px">Your request is Pending admin verification.</small></span></div>';amountInput.value='';txInput.value='';btn.textContent='Request submitted';}catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit deposit request';}}
+
+function openWithdrawModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('withdrawOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeWithdrawModal(){document.getElementById('withdrawOverlay').classList.remove('open');document.body.style.overflow='';}
+async function submitWithdrawRequest(){
+ const amountInput=document.getElementById('withdrawAmount'),walletInput=document.getElementById('withdrawWallet'),status=document.getElementById('withdrawStatus'),btn=document.getElementById('submitWithdrawBtn');
+ const amountText=amountInput.value.trim(),amount=Number(amountText),wallet=walletInput.value.trim(),tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}
+ if(!/^\d+(?:\.\d{1,6})?$/.test(amountText)||!Number.isFinite(amount)||amount<3){status.textContent='Minimum withdrawal is 3 USDT. Enter a valid amount.';return;}
+ if(wallet.length<20||wallet.length>200){status.textContent='Enter a valid USDT BEP20 wallet address.';return;}
+ btn.disabled=true;btn.textContent='Submitting…';status.textContent='Submitting your request securely…';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/withdraw-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount:amountText,wallet_address:wallet})});
+  const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit withdrawal request');
+  status.textContent='Withdrawal request submitted. Status: Pending admin review.';amountInput.value='';walletInput.value='';
+  if(window.KING_GARDEN_USER){const current=Number(window.KING_GARDEN_USER.balance_usdt)||0;const next=Math.max(0,current-amount);window.KING_GARDEN_USER.balance_usdt=next;['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=next.toFixed(2);});}
+  await loadWalletHistory();btn.textContent='Request submitted';
+ }catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit withdrawal request';}
+}
+function copyReferralLink(){const input=document.getElementById('referralLinkInput');if(!input||!input.value||input.value.startsWith('Connect Telegram'))return;const button=document.getElementById('copyReferralLink');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(()=>{if(button){button.textContent='Copied!';setTimeout(()=>button.textContent='Copy referral link',1600);}}).catch(()=>{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';});}else{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';}}
+async function connectTelegramAccount(){
+ const status=document.getElementById('loginStatus');
+ const name=document.getElementById('gardenUserName');
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){
+  if(status)status.textContent='Open this Mini App from Telegram to connect your account.';
+  return;
+ }
+ tg.ready();
+ try{tg.expand();}catch(e){}
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/telegram-auth',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Telegram login failed');
+  const user=result.user;
+  if(name)name.textContent=[user.first_name,user.last_name].filter(Boolean).join(' ')||'Garden Member';
+  const balance=Number(user.balance_usdt);
+  const formattedBalance=Number.isFinite(balance)?balance.toFixed(2):'0.00';
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formattedBalance;});
+  if(status)status.textContent='Telegram account connected';
+  const referralCount=Math.max(0,Number(user.referral_count)||0);
+  const referralInput=document.getElementById('referralLinkInput');
+  const copyButton=document.getElementById('copyReferralLink');
+  if(referralInput&&user.referral_link)referralInput.value=user.referral_link;
+  if(copyButton)copyButton.disabled=!user.referral_link;
+  ['homeReferralCount','totalReferralCount'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=String(referralCount);});
+  updateReferralProgress(referralCount);
+  window.KING_GARDEN_USER=user;
+  loadWalletHistory();
+  loadGardenPackages();
+ }catch(error){
+  console.error('Telegram login:',error);
+  if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
+ }
+}
+connectTelegramAccount();
+async function refreshWalletHistory(){const button=document.getElementById('refreshWalletHistoryBtn');if(button&&button.disabled)return;if(button){button.disabled=true;button.textContent='↻ Refreshing…';}try{await loadWalletHistory();}finally{if(button){button.disabled=false;button.textContent='↻ Refresh';}}}
+async function loadWalletHistory(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ const target=document.getElementById('walletRecentTransactions');
+ if(!tg||!tg.initData){
+  if(target)target.innerHTML='<div class="tx-empty"><b>Open from Telegram</b><p>Sign in to view your deposit history.</p></div>';
+  return;
+ }
+ if(target)target.innerHTML='<div class="card empty"><b>Loading transactions…</b></div>';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/wallet-history',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Could not load history');
+  window.KING_GARDEN_REQUESTS=Array.isArray(result.requests)?result.requests:[];
+  const totalDeposits=Number(result.total_deposits_usdt)||0;
+  const totalWithdrawals=Number(result.total_withdrawals_usdt)||0;
+  const depositTotalEl=document.getElementById('walletTotalDeposits');
+  const withdrawalTotalEl=document.getElementById('walletTotalWithdrawals');
+  if(depositTotalEl)depositTotalEl.textContent='$'+totalDeposits.toFixed(2);
+  if(withdrawalTotalEl)withdrawalTotalEl.textContent='$'+totalWithdrawals.toFixed(2);
+  renderRequestList('walletRecentTransactions',window.KING_GARDEN_REQUESTS.slice(0,5),'No transactions yet');
+  const active=document.querySelector('#txOverlay .tx-filter.active');
+  if(active)filterTransactions(active.dataset.filter||'all',active);
+ }catch(error){
+  console.error('Wallet history:',error);
+  if(target)target.innerHTML='<div class="tx-empty"><b>Could not load history</b><p>Please tap Refresh to try again.</p></div>';
+ }
+}
+
+</script></body></html>+price.toFixed(2);}
+}
+async function claimGardenPackage(userPackageId){
+ try{
+  const result=await callGardenPackageApi({action:'claim',user_package_id:userPackageId});
+  if(window.KING_GARDEN_USER)window.KING_GARDEN_USER.balance_usdt=Number(result.balance_usdt)||0;
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=(Number(result.balance_usdt)||0).toFixed(2);});
+  alert('Funded reward {document.querySelectorAll('#txOverlay .tx-filter').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const rows=(window.KING_GARDEN_REQUESTS||[]).filter(r=>type==='all'||(type==='deposit'&&r.request_type==='deposit')||(type==='withdraw'&&r.request_type==='withdraw')||(type==='earning'&&r.request_type==='earning'));renderRequestList('txContent',rows,'No transactions yet');}
+
+const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
+function escapeGardenText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatGardenDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString();}
+function requestStatusLabel(status){const x=String(status||'pending').toLowerCase();return x==='approved'?'APPROVED':x==='rejected'?'REJECTED':'PENDING';}
+function renderRequestList(targetId,rows,emptyTitle){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ if(!rows.length){
+  target.innerHTML='<div class="tx-empty"><b>'+escapeGardenText(emptyTitle)+'</b><p>Your deposit requests will appear here after submission.</p></div>';
+  return;
+ }
+ target.innerHTML='<div class="tx-list">'+rows.map(r=>{
+  const requestType=String(r.request_type||'').toLowerCase();
+  const rawStatus=String(r.status||'pending').toLowerCase();
+  const isWithdraw=requestType.includes('withdraw');
+  const isCompletedWithdraw=isWithdraw&&['approved','paid','complete','completed'].includes(rawStatus);
+  const status=requestType==='earning'?'COMPLETE':isCompletedWithdraw?'PAID':requestStatusLabel(r.status);
+  const color=status==='APPROVED'||status==='COMPLETE'||status==='PAID'?'#237a3b':status==='REJECTED'?'#b54747':'#9a7418';
+  const tx=String(r.txid||'');
+  const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';
+  const amount=Number(r.amount_usdt||0).toFixed(2);
+  return '<div class="tx-item"><div><strong style="display:flex;align-items:center;gap:5px">'+escapeGardenText(r.request_type==='deposit'?'Deposit':r.request_type==='withdraw'?'Withdrawal':'Daily Check-in')+' · <svg class="usdt-logo" viewBox="0 0 32 32" role="img" aria-label="Tether USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M7 8h18v4h-7v3.1c4.1.2 7.2.9 7.2 1.8 0 1-3.2 1.7-7.2 1.9V26h-4v-5.2c-4-.2-7.2-.9-7.2-1.9 0-.9 3.1-1.6 7.2-1.8V12H7V8zm9 7.7c-4.2 0-7.1.6-7.1 1.2s2.9 1.2 7.1 1.2 7.1-.6 7.1-1.2-2.9-1.2-7.1-1.2z"/></svg> $'+amount+'</strong><small>'+escapeGardenText(formatGardenDate(r.created_at))+'</small><small>'+escapeGardenText(r.request_type==='earning'?(r.description||'Daily Check-in reward'):'')+'</small></div><strong style="color:'+color+'">'+status+'</strong></div>';
+ }).join('')+'</div>';
+}
+function openDepositModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('depositOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeDepositModal(){document.getElementById('depositOverlay').classList.remove('open');document.body.style.overflow='';}
+async function copyDepositAddress(){const btn=document.querySelector('#depositOverlay .tx-filter');const status=document.getElementById('depositStatus');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(KING_GARDEN_DEPOSIT_ADDRESS);}else{const input=document.getElementById('depositAddressInput');input.focus();input.select();if(!document.execCommand('copy'))throw new Error('Copy failed');}if(status)status.textContent='Address copied successfully!';if(btn){const original=btn.textContent;btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent=original;btn.classList.remove('copied');},1800);}}catch(e){if(status)status.textContent='Could not copy. Please copy the address manually.';}}
+async function submitDepositRequest(){const amountInput=document.getElementById('depositAmount');const txInput=document.getElementById('depositTxid');const status=document.getElementById('depositStatus');const btn=document.getElementById('submitDepositBtn');const amount=Number(amountInput.value);const txid=txInput.value.trim();const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}if(!Number.isFinite(amount)||amount<1||!/^\d+(?:\.\d{1,6})?$/.test(amountInput.value.trim())){status.textContent='Enter a valid amount (minimum 1 USDT, up to 6 decimals).';return;}if(!txid||txid.length>200){status.textContent='Enter your TXID (maximum 200 characters). Admin will verify it manually.';return;}btn.disabled=true;btn.textContent='Submitting...';status.textContent='Submitting your request securely...';try{const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/deposit-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount,txid})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit deposit request');status.innerHTML='<div role="status" style="display:flex;align-items:center;gap:9px;padding:12px;background:#eaf7e9;border:1px solid #bfe2bd;border-radius:12px;color:#237a3b;font-size:12px;font-weight:800"><span style="width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#2f9b4b;color:#fff;display:grid;place-items:center;font-size:16px">✓</span><span>Deposit Request Sent Successfully!<small style="display:block;font-size:10px;font-weight:600;color:#55745a;margin-top:3px">Your request is Pending admin verification.</small></span></div>';amountInput.value='';txInput.value='';btn.textContent='Request submitted';}catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit deposit request';}}
+
+function openWithdrawModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('withdrawOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeWithdrawModal(){document.getElementById('withdrawOverlay').classList.remove('open');document.body.style.overflow='';}
+async function submitWithdrawRequest(){
+ const amountInput=document.getElementById('withdrawAmount'),walletInput=document.getElementById('withdrawWallet'),status=document.getElementById('withdrawStatus'),btn=document.getElementById('submitWithdrawBtn');
+ const amountText=amountInput.value.trim(),amount=Number(amountText),wallet=walletInput.value.trim(),tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}
+ if(!/^\d+(?:\.\d{1,6})?$/.test(amountText)||!Number.isFinite(amount)||amount<3){status.textContent='Minimum withdrawal is 3 USDT. Enter a valid amount.';return;}
+ if(wallet.length<20||wallet.length>200){status.textContent='Enter a valid USDT BEP20 wallet address.';return;}
+ btn.disabled=true;btn.textContent='Submitting…';status.textContent='Submitting your request securely…';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/withdraw-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},body:JSON.stringify({initData:tg.initData,amount:amountText,wallet_address:wallet})});
+  const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not submit withdrawal request');
+  status.textContent='Withdrawal request submitted. Status: Pending admin review.';amountInput.value='';walletInput.value='';
+  if(window.KING_GARDEN_USER){const current=Number(window.KING_GARDEN_USER.balance_usdt)||0;const next=Math.max(0,current-amount);window.KING_GARDEN_USER.balance_usdt=next;['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=next.toFixed(2);});}
+  await loadWalletHistory();btn.textContent='Request submitted';
+ }catch(error){status.textContent=error.message||'Could not submit. Please try again.';btn.disabled=false;btn.textContent='Submit withdrawal request';}
+}
+function copyReferralLink(){const input=document.getElementById('referralLinkInput');if(!input||!input.value||input.value.startsWith('Connect Telegram'))return;const button=document.getElementById('copyReferralLink');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(()=>{if(button){button.textContent='Copied!';setTimeout(()=>button.textContent='Copy referral link',1600);}}).catch(()=>{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';});}else{input.select();document.execCommand('copy');if(button)button.textContent='Copied!';}}
+async function connectTelegramAccount(){
+ const status=document.getElementById('loginStatus');
+ const name=document.getElementById('gardenUserName');
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg||!tg.initData){
+  if(status)status.textContent='Open this Mini App from Telegram to connect your account.';
+  return;
+ }
+ tg.ready();
+ try{tg.expand();}catch(e){}
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/telegram-auth',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Telegram login failed');
+  const user=result.user;
+  if(name)name.textContent=[user.first_name,user.last_name].filter(Boolean).join(' ')||'Garden Member';
+  const balance=Number(user.balance_usdt);
+  const formattedBalance=Number.isFinite(balance)?balance.toFixed(2):'0.00';
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formattedBalance;});
+  if(status)status.textContent='Telegram account connected';
+  const referralCount=Math.max(0,Number(user.referral_count)||0);
+  const referralInput=document.getElementById('referralLinkInput');
+  const copyButton=document.getElementById('copyReferralLink');
+  if(referralInput&&user.referral_link)referralInput.value=user.referral_link;
+  if(copyButton)copyButton.disabled=!user.referral_link;
+  ['homeReferralCount','totalReferralCount'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=String(referralCount);});
+  updateReferralProgress(referralCount);
+  window.KING_GARDEN_USER=user;
+  loadWalletHistory();
+  loadGardenPackages();
+ }catch(error){
+  console.error('Telegram login:',error);
+  if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
+ }
+}
+connectTelegramAccount();
+async function refreshWalletHistory(){const button=document.getElementById('refreshWalletHistoryBtn');if(button&&button.disabled)return;if(button){button.disabled=true;button.textContent='↻ Refreshing…';}try{await loadWalletHistory();}finally{if(button){button.disabled=false;button.textContent='↻ Refresh';}}}
+async function loadWalletHistory(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ const target=document.getElementById('walletRecentTransactions');
+ if(!tg||!tg.initData){
+  if(target)target.innerHTML='<div class="tx-empty"><b>Open from Telegram</b><p>Sign in to view your deposit history.</p></div>';
+  return;
+ }
+ if(target)target.innerHTML='<div class="card empty"><b>Loading transactions…</b></div>';
+ try{
+  const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/wallet-history',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_GJC0rvRCUbOWhRk18v_mGQ_wWKYAnik'},
+   body:JSON.stringify({initData:tg.initData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Could not load history');
+  window.KING_GARDEN_REQUESTS=Array.isArray(result.requests)?result.requests:[];
+  const totalDeposits=Number(result.total_deposits_usdt)||0;
+  const totalWithdrawals=Number(result.total_withdrawals_usdt)||0;
+  const depositTotalEl=document.getElementById('walletTotalDeposits');
+  const withdrawalTotalEl=document.getElementById('walletTotalWithdrawals');
+  if(depositTotalEl)depositTotalEl.textContent='$'+totalDeposits.toFixed(2);
+  if(withdrawalTotalEl)withdrawalTotalEl.textContent='$'+totalWithdrawals.toFixed(2);
+  renderRequestList('walletRecentTransactions',window.KING_GARDEN_REQUESTS.slice(0,5),'No transactions yet');
+  const active=document.querySelector('#txOverlay .tx-filter.active');
+  if(active)filterTransactions(active.dataset.filter||'all',active);
+ }catch(error){
+  console.error('Wallet history:',error);
+  if(target)target.innerHTML='<div class="tx-empty"><b>Could not load history</b><p>Please tap Refresh to try again.</p></div>';
+ }
+}
+
+</script></body></html>+Number(result.reward_usdt).toFixed(4)+' USDT added to your wallet.');
+  await Promise.all([loadGardenPackages(),loadWalletHistory()]);
+ }catch(error){alert(error.message||'Could not claim package reward.');}
+}
+
 function filterTransactions(type,button){document.querySelectorAll('#txOverlay .tx-filter').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const rows=(window.KING_GARDEN_REQUESTS||[]).filter(r=>type==='all'||(type==='deposit'&&r.request_type==='deposit')||(type==='withdraw'&&r.request_type==='withdraw')||(type==='earning'&&r.request_type==='earning'));renderRequestList('txContent',rows,'No transactions yet');}
 
 const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
@@ -291,6 +1222,7 @@ async function connectTelegramAccount(){
   updateReferralProgress(referralCount);
   window.KING_GARDEN_USER=user;
   loadWalletHistory();
+  loadGardenPackages();
  }catch(error){
   console.error('Telegram login:',error);
   if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
