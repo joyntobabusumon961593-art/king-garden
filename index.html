@@ -149,7 +149,21 @@ const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
 function escapeGardenText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function formatGardenDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString();}
 function requestStatusLabel(status){const x=String(status||'pending').toLowerCase();return x==='approved'?'Approved':x==='rejected'?'Rejected':'Pending';}
-function renderRequestList(targetId,rows,emptyTitle){const target=document.getElementById(targetId);if(!target)return;if(!rows.length){target.innerHTML='<div class="tx-empty"><b>'+escapeGardenText(emptyTitle)+'</b><p>Your deposit requests will appear here after submission.</p></div>';return;}target.innerHTML='<div class="tx-list">'+rows.map(r=>{const status=requestStatusLabel(r.status);const color=status==='Approved'?'#237a3b':status==='Rejected'?'#b54747':'#9a7418';const tx=String(r.txid||'');const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';return '<div class="tx-item"><div><strong>'+escapeGardenText(r.request_type==='deposit'?'Deposit':'Withdrawal')+' · 
+function renderRequestList(targetId,rows,emptyTitle){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ if(!rows.length){
+  target.innerHTML='<div class="tx-empty"><b>'+escapeGardenText(emptyTitle)+'</b><p>Your deposit requests will appear here after submission.</p></div>';
+  return;
+ }
+ target.innerHTML='<div class="tx-list">'+rows.map(r=>{
+  const status=requestStatusLabel(r.status);
+  const color=status==='Approved'?'#237a3b':status==='Rejected'?'#b54747':'#9a7418';
+  const tx=String(r.txid||'');
+  const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';
+  return '<div class="tx-item"><div><strong>'+escapeGardenText(r.request_type==='deposit'?'Deposit':'Withdrawal')+' · '+Number(r.amount_usdt||0).toFixed(2)+'</strong><small>'+escapeGardenText(formatGardenDate(r.created_at))+'</small><small>TXID: '+escapeGardenText(short)+'</small></div><strong style="color:'+color+'">'+status+'</strong></div>';
+ }).join('')+'</div>';
+}
 function openDepositModal(){const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData){alert('Please open this Mini App from Telegram first.');return;}document.getElementById('depositOverlay').classList.add('open');document.body.style.overflow='hidden';}
 function closeDepositModal(){document.getElementById('depositOverlay').classList.remove('open');document.body.style.overflow='';}
 async function copyDepositAddress(){const btn=document.querySelector('#depositOverlay .tx-filter');const status=document.getElementById('depositStatus');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(KING_GARDEN_DEPOSIT_ADDRESS);}else{const input=document.getElementById('depositAddressInput');input.focus();input.select();if(!document.execCommand('copy'))throw new Error('Copy failed');}if(status)status.textContent='Address copied successfully!';if(btn){const original=btn.textContent;btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent=original;btn.classList.remove('copied');},1800);}}catch(e){if(status)status.textContent='Could not copy. Please copy the address manually.';}}
