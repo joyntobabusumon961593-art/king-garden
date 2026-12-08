@@ -214,7 +214,7 @@ function filterTransactions(type,button){document.querySelectorAll('#txOverlay .
 const KING_GARDEN_DEPOSIT_ADDRESS='0x1407cdD51B2067f603C4BF0c8072C0b13188cd50';
 function escapeGardenText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function formatGardenDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString();}
-function requestStatusLabel(status){const x=String(status||'pending').toLowerCase();return x==='approved'?'Approved':x==='rejected'?'Rejected':'Pending';}
+function requestStatusLabel(status){const x=String(status||'pending').toLowerCase();return x==='approved'?'APPROVED':x==='rejected'?'REJECTED':'PENDING';}
 function renderRequestList(targetId,rows,emptyTitle){
  const target=document.getElementById(targetId);
  if(!target)return;
@@ -227,8 +227,8 @@ function renderRequestList(targetId,rows,emptyTitle){
   const rawStatus=String(r.status||'pending').toLowerCase();
   const isWithdraw=requestType.includes('withdraw');
   const isCompletedWithdraw=isWithdraw&&['approved','paid','complete','completed'].includes(rawStatus);
-  const status=requestType==='earning'?'Complete':isCompletedWithdraw?'PAID':requestStatusLabel(r.status);
-  const color=status==='Approved'||status==='Complete'||status==='PAID'?'#237a3b':status==='Rejected'?'#b54747':'#9a7418';
+  const status=requestType==='earning'?'COMPLETE':isCompletedWithdraw?'PAID':requestStatusLabel(r.status);
+  const color=status==='APPROVED'||status==='COMPLETE'||status==='PAID'?'#237a3b':status==='REJECTED'?'#b54747':'#9a7418';
   const tx=String(r.txid||'');
   const short=tx?tx.slice(0,8)+'…'+tx.slice(-6):'—';
   const amount=Number(r.amount_usdt||0).toFixed(2);
