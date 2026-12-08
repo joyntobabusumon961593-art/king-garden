@@ -176,7 +176,7 @@ async function submitWithdrawRequest(){
  const amountInput=document.getElementById('withdrawAmount'),walletInput=document.getElementById('withdrawWallet'),status=document.getElementById('withdrawStatus'),btn=document.getElementById('submitWithdrawBtn');
  const amountText=amountInput.value.trim(),amount=Number(amountText),wallet=walletInput.value.trim(),tg=window.Telegram&&window.Telegram.WebApp;
  if(!tg||!tg.initData){status.textContent='Open the Mini App from Telegram to continue.';return;}
- if(!/^\\d+(?:\\.\\d{1,6})?$/.test(amountText)||!Number.isFinite(amount)||amount<3){status.textContent='Minimum withdrawal is 3 USDT. Enter a valid amount.';return;}
+ if(!/^\d+(?:\.\d{1,6})?$/.test(amountText)||!Number.isFinite(amount)||amount<3){status.textContent='Minimum withdrawal is 3 USDT. Enter a valid amount.';return;}
  if(wallet.length<20||wallet.length>200){status.textContent='Enter a valid USDT BEP20 wallet address.';return;}
  btn.disabled=true;btn.textContent='Submitting…';status.textContent='Submitting your request securely…';
  try{
