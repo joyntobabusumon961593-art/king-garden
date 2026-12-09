@@ -131,21 +131,8 @@ header{background:linear-gradient(145deg,#d8efca 0%,#f2fbe9 54%,#fff 100%);box-s
 @media(prefers-reduced-motion:reduce){#gardenLaunchSplash *{animation:none!important}}
 
 
-/* Gentle floating leaves decoration */
-#gardenFloatingLeaves{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
-.garden-float-leaf{position:absolute;bottom:-48px;width:17px;height:27px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#a9d98d 0%,#55a84c 55%,#2d7939 100%);opacity:.26;filter:drop-shadow(0 2px 3px #236b321c);transform:rotate(35deg);animation:gardenLeafFloat var(--leaf-duration,16s) linear infinite;animation-delay:var(--leaf-delay,0s)}
-.garden-float-leaf:after{content:"";position:absolute;width:1px;height:72%;left:52%;top:14%;background:#f5ffedaa;transform:rotate(-22deg);border-radius:2px}
-.garden-float-leaf:nth-child(1){left:7%;--leaf-duration:17s;--leaf-delay:-11s;--leaf-size:14px;transform:scale(.8) rotate(25deg)}
-.garden-float-leaf:nth-child(2){left:19%;--leaf-duration:21s;--leaf-delay:-4s;transform:scale(.65) rotate(55deg)}
-.garden-float-leaf:nth-child(3){left:34%;--leaf-duration:19s;--leaf-delay:-15s;transform:scale(.9) rotate(15deg)}
-.garden-float-leaf:nth-child(4){left:49%;--leaf-duration:23s;--leaf-delay:-8s;transform:scale(.7) rotate(65deg)}
-.garden-float-leaf:nth-child(5){left:64%;--leaf-duration:18s;--leaf-delay:-13s;transform:scale(.85) rotate(35deg)}
-.garden-float-leaf:nth-child(6){left:78%;--leaf-duration:22s;--leaf-delay:-6s;transform:scale(.72) rotate(5deg)}
-.garden-float-leaf:nth-child(7){left:91%;--leaf-duration:20s;--leaf-delay:-17s;transform:scale(.9) rotate(48deg)}
-.garden-float-leaf:nth-child(8){left:27%;--leaf-duration:25s;--leaf-delay:-20s;transform:scale(.58) rotate(75deg)}
-@keyframes gardenLeafFloat{0%{translate:0 0;rotate:0deg;opacity:0}10%{opacity:.26}50%{translate:22px -55vh;rotate:125deg}90%{opacity:.2}100%{translate:-12px -112vh;rotate:260deg;opacity:0}}
-@media(prefers-reduced-motion:reduce){#gardenFloatingLeaves{display:none}.garden-float-leaf{animation:none}}
-
+/* Floating leaves and golden sparkle overlays disabled by request */
+#gardenFloatingLeaves,#gardenGoldenSparkles{display:none!important}
 
 /* Glowing Buttons — soft garden-green glow */
 @keyframes gardenButtonGlow {
@@ -592,7 +579,6 @@ function showGardenSuccessEffects(message){
 
 function hideGardenLaunchSplash(){const splash=document.getElementById('gardenLaunchSplash');if(!splash)return;splash.classList.add('is-hidden');setTimeout(()=>splash.remove(),650);}
 window.setTimeout(hideGardenLaunchSplash,2100);
-initGardenGoldenSparkles();
 connectTelegramAccount();
 async function refreshGardenBalance(){
  const buttons=['homeRefreshBalanceBtn','walletRefreshBalanceBtn'].map(id=>document.getElementById(id)).filter(Boolean);
