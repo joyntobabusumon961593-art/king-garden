@@ -173,8 +173,14 @@ button:focus-visible {
   filter:saturate(.65);
   box-shadow:0 2px 7px #236b3218;
 }
+/* Keep the requested button glow active even when the WebView reports reduced motion. */
 @media(prefers-reduced-motion:reduce) {
-  .action.primary,.widebtn,.garden-confirm-ok,.garden-notice-actions button { animation:none!important; }
+  .action.primary:not(:disabled),.widebtn:not(:disabled),.garden-confirm-ok:not(:disabled),.garden-notice-actions button:not(:disabled) {
+    animation-name:gardenButtonGlow!important;
+    animation-duration:3.2s!important;
+    animation-timing-function:ease-in-out!important;
+    animation-iteration-count:infinite!important;
+  }
 }
 
 </style>
