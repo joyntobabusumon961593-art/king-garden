@@ -130,6 +130,22 @@ header{background:linear-gradient(145deg,#d8efca 0%,#f2fbe9 54%,#fff 100%);box-s
 @keyframes gardenLoadingBar{0%{transform:translateX(-115%)}100%{transform:translateX(280%)}}
 @media(prefers-reduced-motion:reduce){#gardenLaunchSplash *{animation:none!important}}
 
+
+/* Gentle floating leaves decoration */
+#gardenFloatingLeaves{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
+.garden-float-leaf{position:absolute;bottom:-48px;width:17px;height:27px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#a9d98d 0%,#55a84c 55%,#2d7939 100%);opacity:.26;filter:drop-shadow(0 2px 3px #236b321c);transform:rotate(35deg);animation:gardenLeafFloat var(--leaf-duration,16s) linear infinite;animation-delay:var(--leaf-delay,0s)}
+.garden-float-leaf:after{content:"";position:absolute;width:1px;height:72%;left:52%;top:14%;background:#f5ffedaa;transform:rotate(-22deg);border-radius:2px}
+.garden-float-leaf:nth-child(1){left:7%;--leaf-duration:17s;--leaf-delay:-11s;--leaf-size:14px;transform:scale(.8) rotate(25deg)}
+.garden-float-leaf:nth-child(2){left:19%;--leaf-duration:21s;--leaf-delay:-4s;transform:scale(.65) rotate(55deg)}
+.garden-float-leaf:nth-child(3){left:34%;--leaf-duration:19s;--leaf-delay:-15s;transform:scale(.9) rotate(15deg)}
+.garden-float-leaf:nth-child(4){left:49%;--leaf-duration:23s;--leaf-delay:-8s;transform:scale(.7) rotate(65deg)}
+.garden-float-leaf:nth-child(5){left:64%;--leaf-duration:18s;--leaf-delay:-13s;transform:scale(.85) rotate(35deg)}
+.garden-float-leaf:nth-child(6){left:78%;--leaf-duration:22s;--leaf-delay:-6s;transform:scale(.72) rotate(5deg)}
+.garden-float-leaf:nth-child(7){left:91%;--leaf-duration:20s;--leaf-delay:-17s;transform:scale(.9) rotate(48deg)}
+.garden-float-leaf:nth-child(8){left:27%;--leaf-duration:25s;--leaf-delay:-20s;transform:scale(.58) rotate(75deg)}
+@keyframes gardenLeafFloat{0%{translate:0 0;rotate:0deg;opacity:0}10%{opacity:.26}50%{translate:22px -55vh;rotate:125deg}90%{opacity:.2}100%{translate:-12px -112vh;rotate:260deg;opacity:0}}
+@media(prefers-reduced-motion:reduce){#gardenFloatingLeaves{display:none}.garden-float-leaf{animation:none}}
+
 </style>
 </head>
 <body><div id="gardenLaunchSplash" role="status" aria-label="Loading KING GARDEN"><div class="garden-splash-content"><div class="garden-splash-orbit"><div class="garden-splash-ring"></div><div class="garden-splash-ring ring-two"></div><div class="garden-splash-globe"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 52V29" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M32 34C13 34 9 19 12 8c16 0 25 8 20 25Z" fill="url(#leafA)" stroke="#fff" stroke-width="2"/><path d="M32 29C34 13 47 8 57 10c0 15-8 24-25 24" fill="url(#leafB)" stroke="#fff" stroke-width="2"/><path d="M18 16c5 4 9 9 12 15M50 17c-7 3-12 8-16 14" stroke="#eaffdf" stroke-width="1.8" stroke-linecap="round"/><defs><linearGradient id="leafA" x1="12" y1="8" x2="35" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ffe9"/><stop offset="1" stop-color="#8ed875"/></linearGradient><linearGradient id="leafB" x1="32" y1="10" x2="57" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#dfffca"/><stop offset="1" stop-color="#3f9b48"/></linearGradient></defs></svg></div><i class="garden-splash-spark one"></i><i class="garden-splash-spark two"></i></div><div class="garden-splash-brand">KING GARDEN</div><div class="garden-splash-tag">GROW • EARN • REPEAT</div><div class="garden-splash-track"><span></span></div></div></div><div class="app">
@@ -480,6 +496,22 @@ async function connectTelegramAccount(){
   if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
  }
 }
+
+
+/* Add a few subtle, continuously drifting garden leaves */
+(function initGardenFloatingLeaves(){
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(document.getElementById('gardenFloatingLeaves'))return;
+ const layer=document.createElement('div');
+ layer.id='gardenFloatingLeaves';
+ layer.setAttribute('aria-hidden','true');
+ for(let i=0;i<8;i++){
+  const leaf=document.createElement('span');
+  leaf.className='garden-float-leaf';
+  layer.appendChild(leaf);
+ }
+ document.body.appendChild(layer);
+})();
 
 function hideGardenLaunchSplash(){const splash=document.getElementById('gardenLaunchSplash');if(!splash)return;splash.classList.add('is-hidden');setTimeout(()=>splash.remove(),650);}
 window.setTimeout(hideGardenLaunchSplash,2100);
