@@ -326,14 +326,20 @@ async function buyGardenPackage(name){
  try{
   const result=await callGardenPackageApi({action:'purchase',package_id:item.id});
   if(window.KING_GARDEN_USER)window.KING_GARDEN_USER.balance_usdt=Number(result.balance_usdt)||0;
-  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=(Number(result.balance_usdt)||0).toFixed(2);});
+  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{
+   const el=document.getElementById(id);
+   if(el)el.textContent=(Number(result.balance_usdt)||0).toFixed(2);
+  });
   gardenNotice(name+' purchased successfully!');
   await Promise.all([loadGardenPackages(),loadWalletHistory()]);
  }catch(error){
   const message=String(error?.message||'Package purchase failed.');
   gardenNotice(/insufficient usdt balance/i.test(message)?'Insufficient USDT balance. Please deposit first.':message);
-  btn.disabled=false;btn.textContent='Buy for 
+  btn.disabled=false;
+  btn.textContent='Buy for $'+price.toFixed(2);
+ }
 }
+
 async function claimGardenPackage(userPackageId){
  try{const result=await callGardenPackageApi({action:'claim',user_package_id:userPackageId});if(window.KING_GARDEN_USER)window.KING_GARDEN_USER.balance_usdt=Number(result.balance_usdt)||0;['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=(Number(result.balance_usdt)||0).toFixed(2);});gardenNotice(Number(result.reward_usdt).toFixed(2)+' USDT added to your wallet.');await Promise.all([loadGardenPackages(),loadWalletHistory()]);}
  catch(error){gardenNotice(error.message||'Could not claim package reward.');}
