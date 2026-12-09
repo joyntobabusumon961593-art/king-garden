@@ -105,9 +105,34 @@ header{background:linear-gradient(145deg,#d8efca 0%,#f2fbe9 54%,#fff 100%);box-s
 .garden-notice-card p{font-size:13px;line-height:1.6;color:#687c69;margin:0;overflow-wrap:anywhere}
 .garden-notice-actions{display:flex;margin-top:20px}
 .garden-notice-actions button{width:100%;border:0;border-radius:13px;padding:12px 10px;font-size:13px;font-weight:800;background:linear-gradient(145deg,#55a84c,#2d7939);color:#fff;box-shadow:0 4px 0 #23642f,0 7px 14px #236b3220}
- .balance-amount-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.balance-amount-row .amount{min-width:0;flex:1}.balance-refresh-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;border:1px solid #ffffff70;border-radius:12px;padding:9px 11px;background:linear-gradient(145deg,#ffffff30,#ffffff12);color:#fff;font-size:11px;font-weight:800;box-shadow:inset 0 1px 0 #ffffff55,0 3px 8px #174d2c25;transition:transform .18s ease,background .18s ease}.balance-refresh-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.balance-refresh-btn:active{transform:scale(.95)}.balance-refresh-btn:disabled{opacity:.7;cursor:wait}.balance-refresh-btn.refreshing svg{animation:gardenSpin .8s linear infinite}@keyframes gardenSpin{to{transform:rotate(360deg)}}</style>
+ .balance-amount-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.balance-amount-row .amount{min-width:0;flex:1}.balance-refresh-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;border:1px solid #ffffff70;border-radius:12px;padding:9px 11px;background:linear-gradient(145deg,#ffffff30,#ffffff12);color:#fff;font-size:11px;font-weight:800;box-shadow:inset 0 1px 0 #ffffff55,0 3px 8px #174d2c25;transition:transform .18s ease,background .18s ease}.balance-refresh-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.balance-refresh-btn:active{transform:scale(.95)}.balance-refresh-btn:disabled{opacity:.7;cursor:wait}.balance-refresh-btn.refreshing svg{animation:gardenSpin .8s linear infinite}@keyframes gardenSpin{to{transform:rotate(360deg)}}
+/* Premium 3D launch splash */
+#gardenLaunchSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#f5ffe9 0%,#dff2d2 42%,#b9dca9 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#gardenLaunchSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#gardenLaunchSplash:before,#gardenLaunchSplash:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}
+#gardenLaunchSplash:before{width:330px;height:330px;background:radial-gradient(circle,#ffffffa8 0%,#ffffff00 70%);transform:translate(-34px,-42px)}
+#gardenLaunchSplash:after{width:260px;height:260px;border:1px solid #ffffff80;box-shadow:0 0 55px #ffffff70,inset 0 0 35px #ffffff70}
+.garden-splash-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.garden-splash-orbit{width:190px;height:190px;position:relative;display:grid;place-items:center;perspective:700px}
+.garden-splash-ring{position:absolute;inset:18px;border:2px solid #ffffffb8;border-left-color:#398b42;border-right-color:#8fc87a;border-radius:50%;box-shadow:0 0 18px #398b4230;transform:rotateX(68deg) rotateZ(-24deg);animation:gardenOrbitSpin 3.8s linear infinite}
+.garden-splash-ring.ring-two{inset:5px;border-color:#ffffff9c;border-top-color:#398b42;transform:rotateX(72deg) rotateZ(48deg);animation-duration:5.2s;animation-direction:reverse}
+.garden-splash-globe{width:112px;height:112px;border-radius:36px;display:grid;place-items:center;background:radial-gradient(circle at 30% 22%,#f7ffef 0%,#c9eeb5 27%,#64ae56 65%,#236b32 100%);border:1px solid #ffffffd9;box-shadow:inset 8px 8px 17px #ffffffa8,inset -12px -14px 22px #1c5d2c65,0 18px 32px #236b3240;transform:rotateX(12deg) rotateY(-14deg);animation:gardenGlobeFloat 2.8s ease-in-out infinite}
+.garden-splash-globe svg{width:61px;height:61px;filter:drop-shadow(0 5px 5px #1c5d2c55)}
+.garden-splash-spark{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px #ffffffc9;animation:gardenSpark 2s ease-in-out infinite}
+.garden-splash-spark.one{top:23px;right:25px}.garden-splash-spark.two{bottom:27px;left:22px;width:6px;height:6px;animation-delay:.8s}
+.garden-splash-brand{font-size:22px;font-weight:950;letter-spacing:3px;color:#205e2d;text-shadow:0 2px 0 #ffffffb0}
+.garden-splash-tag{margin-top:-14px;font-size:9px;font-weight:800;letter-spacing:3px;color:#4e8050}
+.garden-splash-track{width:116px;height:4px;border-radius:9px;background:#ffffff9c;overflow:hidden;box-shadow:inset 0 1px 2px #236b3220}
+.garden-splash-track span{display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,#398b42,#9bd77b);animation:gardenLoadingBar 1.35s ease-in-out infinite}
+@keyframes gardenOrbitSpin{to{transform:rotateX(68deg) rotateZ(336deg)}}
+@keyframes gardenGlobeFloat{0%,100%{transform:translateY(0) rotateX(12deg) rotateY(-14deg)}50%{transform:translateY(-9px) rotateX(18deg) rotateY(10deg)}}
+@keyframes gardenSpark{0%,100%{transform:scale(.65);opacity:.55}50%{transform:scale(1.25);opacity:1}}
+@keyframes gardenLoadingBar{0%{transform:translateX(-115%)}100%{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){#gardenLaunchSplash *{animation:none!important}}
+
+</style>
 </head>
-<body><div class="app">
+<body><div id="gardenLaunchSplash" role="status" aria-label="Loading KING GARDEN"><div class="garden-splash-content"><div class="garden-splash-orbit"><div class="garden-splash-ring"></div><div class="garden-splash-ring ring-two"></div><div class="garden-splash-globe"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 52V29" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M32 34C13 34 9 19 12 8c16 0 25 8 20 25Z" fill="url(#leafA)" stroke="#fff" stroke-width="2"/><path d="M32 29C34 13 47 8 57 10c0 15-8 24-25 24" fill="url(#leafB)" stroke="#fff" stroke-width="2"/><path d="M18 16c5 4 9 9 12 15M50 17c-7 3-12 8-16 14" stroke="#eaffdf" stroke-width="1.8" stroke-linecap="round"/><defs><linearGradient id="leafA" x1="12" y1="8" x2="35" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ffe9"/><stop offset="1" stop-color="#8ed875"/></linearGradient><linearGradient id="leafB" x1="32" y1="10" x2="57" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#dfffca"/><stop offset="1" stop-color="#3f9b48"/></linearGradient></defs></svg></div><i class="garden-splash-spark one"></i><i class="garden-splash-spark two"></i></div><div class="garden-splash-brand">KING GARDEN</div><div class="garden-splash-tag">GROW • EARN • REPEAT</div><div class="garden-splash-track"><span></span></div></div></div><div class="app">
 <header>
  <div class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8m0 3C5 15 3 10 4 4c6 0 10 3 8 9m0-2c1-5 5-7 9-7 0 5-2 9-9 10"/></svg></div><div>KING GARDEN<small style="display:block;font-size:9px;font-weight:700;color:#779477;letter-spacing:1.6px;margin-top:2px">GROW • EARN • REPEAT</small></div></div><div class="top-right"><div class="club"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8m0 3C5 15 3 10 4 4c6 0 10 3 8 9m0-2c1-5 5-7 9-7 0 5-2 9-9 10"/></svg>Garden Club</div><button class="notification-btn" type="button" aria-label="Customer Service" title="Customer Service" onclick="window.open('https://t.me/Golden_Usdt_Customer','_blank')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 11h8M8 15h5"/></svg></button><button class="notification-btn" type="button" aria-label="Notifications" onclick="showNotifications()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div></div>
  <div class="greeting">Welcome back,<strong id="gardenUserName">Garden Member</strong></div>
@@ -455,6 +480,9 @@ async function connectTelegramAccount(){
   if(status)status.textContent=error.message==='Server configuration is incomplete'?'Login setup is almost ready. Please try again later.':'Could not connect. Please reopen the Mini App.';
  }
 }
+
+function hideGardenLaunchSplash(){const splash=document.getElementById('gardenLaunchSplash');if(!splash)return;splash.classList.add('is-hidden');setTimeout(()=>splash.remove(),650);}
+window.setTimeout(hideGardenLaunchSplash,2100);
 connectTelegramAccount();
 async function refreshGardenBalance(){
  const buttons=['homeRefreshBalanceBtn','walletRefreshBalanceBtn'].map(id=>document.getElementById(id)).filter(Boolean);
