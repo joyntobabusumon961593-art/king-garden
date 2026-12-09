@@ -31,7 +31,9 @@ button:active{filter:none}
 header{animation:gardenFadeUp .55s ease both}
 .logo{animation:gardenPop .65s cubic-bezier(.2,.8,.2,1) both}
 .greeting{animation:gardenFadeUp .6s .08s ease both}
-.page.active{animation:gardenFadeUp .32s ease both}
+@keyframes gardenPageTransition{0%{opacity:0;transform:translate3d(18px,0,0) scale(.985);filter:blur(2px)}65%{opacity:1;transform:translate3d(-2px,0,0) scale(1)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+.page.active{animation:gardenPageTransition .38s cubic-bezier(.2,.75,.25,1) both;transform-origin:50% 0;will-change:opacity,transform}
+.page:not(.active){animation:none;will-change:auto}
 .balance{animation:gardenPop .55s .08s cubic-bezier(.2,.8,.2,1) both}
 .actions .action{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 .actions .action:active,.widebtn:active{transform:scale(.97)}
