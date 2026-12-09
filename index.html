@@ -183,6 +183,27 @@ button:focus-visible {
   }
 }
 
+
+/* Premium garden celebrations: golden sparkles, growing sprout, shimmer cards, confetti */
+#gardenGoldenSparkles{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.garden-gold-spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#f4c84d;box-shadow:0 0 7px 2px #f4d36b88;opacity:0;animation:gardenGoldTwinkle var(--duration,4s) ease-in-out var(--delay,0s) infinite}
+@keyframes gardenGoldTwinkle{0%,100%{opacity:0;transform:scale(.45)}45%{opacity:.75;transform:scale(1.25)}65%{opacity:.25;transform:scale(.7)}}
+.card,.stat,.tile{position:relative;overflow:hidden}
+.card:after,.stat:after,.tile:after{content:"";position:absolute;top:-35%;bottom:-35%;left:-65%;width:38%;pointer-events:none;background:linear-gradient(105deg,transparent,#ffffffa8 48%,transparent);transform:skewX(-18deg);animation:gardenCardShimmer 7.5s ease-in-out infinite}
+.card:nth-child(2):after,.tile:nth-child(2):after{animation-delay:1.4s}
+.card:nth-child(3):after,.tile:nth-child(3):after{animation-delay:2.8s}
+@keyframes gardenCardShimmer{0%,58%{left:-65%;opacity:0}65%{opacity:.8}82%{left:130%;opacity:0}100%{left:130%;opacity:0}}
+#gardenSuccessFX{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
+.garden-success-toast{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:18px 25px;border:1px solid #d8eacb;border-radius:22px;background:linear-gradient(145deg,#fffffffa,#f1fae9f5);box-shadow:0 12px 35px #236b3230;animation:gardenSuccessIn .45s cubic-bezier(.2,.8,.2,1) both}
+.garden-success-sprout{font-size:52px;line-height:1;transform-origin:bottom center;animation:gardenSproutGrow .95s cubic-bezier(.18,.8,.25,1) both}
+.garden-success-toast strong{font-size:14px;color:#236b32}
+.garden-success-toast small{font-size:10px;color:#718772}
+@keyframes gardenSproutGrow{0%{transform:scale(.08) translateY(18px);opacity:0}55%{transform:scale(1.18) translateY(-3px);opacity:1}75%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes gardenSuccessIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+.garden-confetti{position:fixed;top:42%;left:50%;width:8px;height:12px;border-radius:2px;background:#e8bd43;animation:gardenConfettiFall 1.35s ease-out forwards}
+.garden-confetti:nth-child(3n){background:#55a84c}.garden-confetti:nth-child(3n + 1){background:#f0d36b}
+@keyframes gardenConfettiFall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(620deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.garden-gold-spark,.card:after,.stat:after,.tile:after,.garden-success-sprout,.garden-success-toast,.garden-confetti{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body><div id="gardenLaunchSplash" role="status" aria-label="Loading KING GARDEN"><div class="garden-splash-content"><div class="garden-splash-orbit"><div class="garden-splash-ring"></div><div class="garden-splash-ring ring-two"></div><div class="garden-splash-globe"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 52V29" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M32 34C13 34 9 19 12 8c16 0 25 8 20 25Z" fill="url(#leafA)" stroke="#fff" stroke-width="2"/><path d="M32 29C34 13 47 8 57 10c0 15-8 24-25 24" fill="url(#leafB)" stroke="#fff" stroke-width="2"/><path d="M18 16c5 4 9 9 12 15M50 17c-7 3-12 8-16 14" stroke="#eaffdf" stroke-width="1.8" stroke-linecap="round"/><defs><linearGradient id="leafA" x1="12" y1="8" x2="35" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ffe9"/><stop offset="1" stop-color="#8ed875"/></linearGradient><linearGradient id="leafB" x1="32" y1="10" x2="57" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#dfffca"/><stop offset="1" stop-color="#3f9b48"/></linearGradient></defs></svg></div><i class="garden-splash-spark one"></i><i class="garden-splash-spark two"></i></div><div class="garden-splash-brand">KING GARDEN</div><div class="garden-splash-tag">GROW • EARN • REPEAT</div><div class="garden-splash-track"><span></span></div></div></div><div class="app">
@@ -426,6 +447,7 @@ async function buyGardenPackage(name){
    const el=document.getElementById(id);
    if(el)el.textContent=(Number(result.balance_usdt)||0).toFixed(2);
   });
+  showGardenSuccessEffects(name+' package purchased');
   showGardenNoticeNow(name+' purchased successfully!');
   await Promise.all([loadGardenPackages(),loadWalletHistory()]);
  }catch(error){
@@ -441,7 +463,7 @@ async function buyGardenPackage(name){
 }
 
 async function claimGardenPackage(userPackageId){
- try{const result=await callGardenPackageApi({action:'claim',user_package_id:userPackageId});if(window.KING_GARDEN_USER)window.KING_GARDEN_USER.balance_usdt=Number(result.balance_usdt)||0;['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=(Number(result.balance_usdt)||0).toFixed(2);});gardenNotice(Number(result.reward_usdt).toFixed(2)+' USDT added to your wallet.');await Promise.all([loadGardenPackages(),loadWalletHistory()]);}
+ try{const result=await callGardenPackageApi({action:'claim',user_package_id:userPackageId});if(window.KING_GARDEN_USER)window.KING_GARDEN_USER.balance_usdt=Number(result.balance_usdt)||0;['homeBalanceValue','walletBalanceValue'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=(Number(result.balance_usdt)||0).toFixed(2);});showGardenSuccessEffects('Reward added to your wallet');gardenNotice(Number(result.reward_usdt).toFixed(2)+' USDT added to your wallet.');await Promise.all([loadGardenPackages(),loadWalletHistory()]);}
  catch(error){gardenNotice(error.message||'Could not claim package reward.');}
 }
 
@@ -550,8 +572,27 @@ async function connectTelegramAccount(){
  document.body.appendChild(layer);
 })();
 
+
+function initGardenGoldenSparkles(){
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(document.getElementById('gardenGoldenSparkles'))return;
+ const layer=document.createElement('div');layer.id='gardenGoldenSparkles';layer.setAttribute('aria-hidden','true');
+ for(let i=0;i<18;i++){const dot=document.createElement('i');dot.className='garden-gold-spark';dot.style.left=(4+Math.random()*92)+'%';dot.style.top=(8+Math.random()*82)+'%';dot.style.setProperty('--delay',(Math.random()*5)+'s');dot.style.setProperty('--duration',(3.5+Math.random()*3)+'s');layer.appendChild(dot);}
+ document.body.appendChild(layer);
+}
+function showGardenSuccessEffects(message){
+ const old=document.getElementById('gardenSuccessFX');if(old)old.remove();
+ const layer=document.createElement('div');layer.id='gardenSuccessFX';layer.setAttribute('aria-hidden','true');
+ const toast=document.createElement('div');toast.className='garden-success-toast';
+ toast.innerHTML='<div class="garden-success-sprout">🌱</div><strong>Growing Success!</strong><small>'+escapeGardenText(message||'Your garden is growing')+'</small>';
+ layer.appendChild(toast);
+ for(let i=0;i<26;i++){const bit=document.createElement('i');bit.className='garden-confetti';bit.style.setProperty('--dx',(Math.random()*300-150)+'px');bit.style.setProperty('--dy',(Math.random()*260+90)+'px');bit.style.animationDelay=(Math.random()*.18)+'s';layer.appendChild(bit);}
+ document.body.appendChild(layer);window.setTimeout(()=>layer.remove(),1700);
+}
+
 function hideGardenLaunchSplash(){const splash=document.getElementById('gardenLaunchSplash');if(!splash)return;splash.classList.add('is-hidden');setTimeout(()=>splash.remove(),650);}
 window.setTimeout(hideGardenLaunchSplash,2100);
+initGardenGoldenSparkles();
 connectTelegramAccount();
 async function refreshGardenBalance(){
  const buttons=['homeRefreshBalanceBtn','walletRefreshBalanceBtn'].map(id=>document.getElementById(id)).filter(Boolean);
