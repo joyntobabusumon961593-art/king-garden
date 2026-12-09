@@ -146,6 +146,37 @@ header{background:linear-gradient(145deg,#d8efca 0%,#f2fbe9 54%,#fff 100%);box-s
 @keyframes gardenLeafFloat{0%{translate:0 0;rotate:0deg;opacity:0}10%{opacity:.26}50%{translate:22px -55vh;rotate:125deg}90%{opacity:.2}100%{translate:-12px -112vh;rotate:260deg;opacity:0}}
 @media(prefers-reduced-motion:reduce){#gardenFloatingLeaves{display:none}.garden-float-leaf{animation:none}}
 
+
+/* Glowing Buttons — soft garden-green glow */
+@keyframes gardenButtonGlow {
+  0%,100% { box-shadow:inset 0 1px 0 #ffffff66,0 4px 0 #23642f,0 8px 15px #236b3225,0 0 0 0 #58b85a00; }
+  50% { box-shadow:inset 0 1px 0 #ffffff88,0 4px 0 #23642f,0 9px 19px #236b3230,0 0 13px 2px #58b85a35; }
+}
+.action.primary,.widebtn,.garden-confirm-ok,.garden-notice-actions button {
+  animation:gardenButtonGlow 3.2s ease-in-out infinite;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.balance-refresh-btn,.tx-filter.active {
+  box-shadow:inset 0 1px 0 #ffffff70,0 0 12px #b9e9a955,0 4px 12px #236b321c;
+}
+button:focus-visible {
+  outline:2px solid #65b85b;
+  outline-offset:3px;
+  box-shadow:0 0 0 5px #65b85b30,0 0 16px #65b85b55;
+}
+.action.primary:hover,.widebtn:not(:disabled):hover,.garden-confirm-ok:hover,.garden-notice-actions button:hover {
+  filter:brightness(1.07);
+  box-shadow:inset 0 1px 0 #ffffff88,0 4px 0 #23642f,0 8px 20px #236b3240,0 0 16px #58b85a55;
+}
+.action.primary:disabled,.widebtn:disabled,.garden-confirm-ok:disabled,.garden-notice-actions button:disabled {
+  animation:none;
+  filter:saturate(.65);
+  box-shadow:0 2px 7px #236b3218;
+}
+@media(prefers-reduced-motion:reduce) {
+  .action.primary,.widebtn,.garden-confirm-ok,.garden-notice-actions button { animation:none!important; }
+}
+
 </style>
 </head>
 <body><div id="gardenLaunchSplash" role="status" aria-label="Loading KING GARDEN"><div class="garden-splash-content"><div class="garden-splash-orbit"><div class="garden-splash-ring"></div><div class="garden-splash-ring ring-two"></div><div class="garden-splash-globe"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 52V29" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M32 34C13 34 9 19 12 8c16 0 25 8 20 25Z" fill="url(#leafA)" stroke="#fff" stroke-width="2"/><path d="M32 29C34 13 47 8 57 10c0 15-8 24-25 24" fill="url(#leafB)" stroke="#fff" stroke-width="2"/><path d="M18 16c5 4 9 9 12 15M50 17c-7 3-12 8-16 14" stroke="#eaffdf" stroke-width="1.8" stroke-linecap="round"/><defs><linearGradient id="leafA" x1="12" y1="8" x2="35" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ffe9"/><stop offset="1" stop-color="#8ed875"/></linearGradient><linearGradient id="leafB" x1="32" y1="10" x2="57" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#dfffca"/><stop offset="1" stop-color="#3f9b48"/></linearGradient></defs></svg></div><i class="garden-splash-spark one"></i><i class="garden-splash-spark two"></i></div><div class="garden-splash-brand">KING GARDEN</div><div class="garden-splash-tag">GROW • EARN • REPEAT</div><div class="garden-splash-track"><span></span></div></div></div><div class="app">
