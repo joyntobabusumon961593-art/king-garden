@@ -271,6 +271,18 @@ async function loadGardenPackages(){
 }
 
 const gardenNoticeQueue=[];let gardenNoticeOpen=false;
+function showGardenNoticeNow(message){
+ const overlay=document.getElementById('gardenNoticeOverlay');
+ if(!overlay)return;
+ const title=document.getElementById('gardenNoticeTitle');
+ const body=document.getElementById('gardenNoticeMessage');
+ const icon=document.getElementById('gardenNoticeIcon');
+ if(title)title.textContent='King Garden';
+ if(body)body.textContent=String(message??'');
+ if(icon)icon.textContent=/insufficient|deposit first|balance/i.test(String(message))?'💰':'🌱';
+ overlay.style.zIndex='99999';
+ overlay.classList.add('open');
+}
 function gardenNotice(message){
  return new Promise(resolve=>{
   gardenNoticeQueue.push({message:String(message??''),resolve});
@@ -313,41 +325,31 @@ function resolveGardenPurchase(confirmed){
 async function buyGardenPackage(name){
  const btn=Array.from(document.querySelectorAll('.package-buy-btn')).find(b=>b.dataset.packageName===name);
  const item=KING_GARDEN_PACKAGE_DATA.find(p=>p.name===name);
- if(!btn||!item){await gardenNotice('Package information is not ready. Please refresh.');return;}
+ if(!btn||!item){showGardenNoticeNow('Package information is not ready. Please refresh.');return;}
  const price=Number(item.price_usdt)||0;
  const confirmed=await showGardenPurchaseConfirm(name,price,item.duration_days);
  if(!confirmed)return;
- btn.disabled=true;btn.textContent='Checking balance…';
+ btn.disabled=true;
+ btn.textContent='Processing…';
  try{
-  // Always read the latest server-side wallet balance after confirmation.
-  const wallet=await callGardenPackageApi({action:'list'});
-  const currentBalance=Number(wallet.balance_usdt);
-  if(!Number.isFinite(currentBalance)){
-   throw new Error('Could not verify your USDT balance. Please try again.');
-  }
-  if(window.KING_GARDEN_USER)window.KING_GARDEN_USER.balance_usdt=currentBalance;
-  ['homeBalanceValue','walletBalanceValue'].forEach(id=>{
-   const el=document.getElementById(id);
-   if(el)el.textContent=currentBalance.toFixed(2);
-  });
-  if(currentBalance<price){
-   btn.disabled=false;btn.textContent='Buy for $'+price.toFixed(2);
-   await gardenNotice('Insufficient USDT balance. Please deposit first.');
-   return;
-  }
-  btn.textContent='Processing…';
+  // Let the server perform the authoritative balance check and purchase atomically.
   const result=await callGardenPackageApi({action:'purchase',package_id:item.id});
   if(window.KING_GARDEN_USER)window.KING_GARDEN_USER.balance_usdt=Number(result.balance_usdt)||0;
   ['homeBalanceValue','walletBalanceValue'].forEach(id=>{
    const el=document.getElementById(id);
    if(el)el.textContent=(Number(result.balance_usdt)||0).toFixed(2);
   });
-  await gardenNotice(name+' purchased successfully!');
+  showGardenNoticeNow(name+' purchased successfully!');
   await Promise.all([loadGardenPackages(),loadWalletHistory()]);
  }catch(error){
   const message=String(error?.message||'Package purchase failed.');
-  btn.disabled=false;btn.textContent='Buy for $'+price.toFixed(2);
-  await gardenNotice(/insufficient usdt balance/i.test(message)?'Insufficient USDT balance. Please deposit first.':message);
+  btn.disabled=false;
+  btn.textContent='Buy for $'+price.toFixed(2);
+  if(/insufficient usdt balance/i.test(message)){
+   showGardenNoticeNow('Insufficient USDT balance. Please deposit first.');
+  }else{
+   showGardenNoticeNow(message);
+  }
  }
 }
 
