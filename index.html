@@ -376,11 +376,20 @@ function renderGardenUserPackages(){
  if(textEl)textEl.textContent=active.length?'You have '+active.length+' active package'+(active.length===1?'':'s')+'. View your package details and daily rewards in Garden Packages.':'Choose a package to get started. Available plans will appear here.';
  if(tagEl)tagEl.textContent=active.length?'Active':'Ready';
  if(!target)return;
- if(!active.length){target.innerHTML='<div class="card empty"><b>No active packages yet</b><p>Buy a package above to start your garden.</p></div>';return;}
+ if(!active.length){
+  target.innerHTML='<div class="card empty"><b>No active packages yet</b><p>Buy a package above to start your garden.</p></div>';
+  return;
+ }
  target.innerHTML=active.map(p=>{
-  const name=p.packages?.name||'Garden Package',cap=Number(p.packages?.reward_usdt||0);
+  const name=p.packages?.name||'Garden Package';
+  const reward=Number(p.packages?.reward_usdt||0);
   const id=escapeGardenText(p.id);
-  return '<div class="card"><div class="card-row"><div><h3>'+escapeGardenText(name)+'</h3><p>Expires: '+escapeGardenText(formatGardenDate(p.expires_at))+'</p></div><span class="tag">ACTIVE</span></div><div class="statgrid"><div class="stat"><small>Purchase amount</small><b>
+  return '<div class="card"><div class="card-row"><div><h3>'+escapeGardenText(name)+'</h3><p>Expires: '+escapeGardenText(formatGardenDate(p.expires_at))+'</p></div><span class="tag">ACTIVE</span></div><div class="statgrid"><div class="stat"><small>Purchase amount</small><b>$'+Number(p.purchase_amount_usdt||0).toFixed(2)+'</b></div><div class="stat"><small>Daily reward</small><b style="color:var(--green)">$'+reward.toFixed(2)+'</b></div></div><p id="gardenCountdown-'+id+'" aria-live="polite" style="margin-top:10px;font-size:12px;font-weight:800;color:var(--deep)">Calculating next claim...</p><button id="gardenClaimBtn-'+id+'" class="widebtn" type="button" disabled style="opacity:.55" onclick="claimGardenPackage(\''+id+'\')">Claim locked</button></div>';
+ }).join('');
+ updateGardenPackageCountdowns();
+ if(!gardenPackageCountdownTimer)gardenPackageCountdownTimer=setInterval(updateGardenPackageCountdowns,1000);
+}
+
 async function loadGardenPackages(){
  const target=document.getElementById('gardenUserPackages');if(target)target.innerHTML='<div class="card empty"><b>Loading packages…</b></div>';
  try{
