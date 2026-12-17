@@ -217,6 +217,7 @@ button:focus-visible {
   filter: none !important;
   will-change: auto !important;
 }
+.package-buy-btn.is-coming-soon{background:linear-gradient(145deg,#9aa69b,#78877a)!important;border:1px solid #78877a!important;box-shadow:inset 0 1px 0 #ffffff35,0 3px 0 #637064!important;color:#fff!important;cursor:not-allowed!important;opacity:1!important;transform:none!important;}
 .package-buy-btn.is-purchased,.package-buy-btn:disabled{background:linear-gradient(145deg,#68758a,#465368)!important;border:1px solid #465368!important;box-shadow:inset 0 1px 0 #ffffff35,0 3px 0 #354153!important;color:#fff!important;cursor:not-allowed!important;opacity:1!important;transform:none!important;}
 </style>
 </head>
@@ -359,9 +360,11 @@ function syncGardenPackageButtons(){
   if(!item){btn.disabled=true;btn.textContent='Unavailable';btn.classList.remove('is-purchased');return;}
   btn.dataset.packageId=item.id;
   const purchased=ownedIds.has(String(item.id));
-  btn.disabled=purchased;
+  const isFree=Number(item.price_usdt)===0;
+  btn.disabled=purchased||!isFree;
   btn.classList.toggle('is-purchased',purchased);
-  btn.textContent=purchased?'Buyed':(Number(item.price_usdt)===0?'Get Free Package':'Buy for $'+Number(item.price_usdt).toFixed(2));
+  btn.classList.toggle('is-coming-soon',!purchased&&!isFree);
+  btn.textContent=purchased?'Buyed':(isFree?'Get Free Package':'Coming soon');
  });
 }
 
@@ -435,6 +438,7 @@ async function buyGardenPackage(name){
  const item=KING_GARDEN_PACKAGE_DATA.find(p=>p.name===name);
  if(!btn||!item){showGardenNoticeNow('Package information is not ready. Please refresh.');return;}
  const price=Number(item.price_usdt)||0;
+ if(price>0){showGardenNoticeNow('This package is Coming soon.');return;}
  const confirmed=await showGardenPurchaseConfirm(name,price,item.duration_days);
  if(!confirmed)return;
  btn.disabled=true;
