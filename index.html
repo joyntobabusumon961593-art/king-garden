@@ -220,44 +220,26 @@ button:focus-visible {
 .package-buy-btn.is-coming-soon{background:linear-gradient(145deg,#dcefdc,#b9d9bb)!important;border:1px solid #a8cba9!important;box-shadow:inset 0 1px 0 #ffffffb8,0 3px 0 #9bbd9d!important;color:#315b38!important;cursor:not-allowed!important;opacity:1!important;transform:none!important;}
 .package-buy-btn.is-purchased,.package-buy-btn:disabled:not(.is-coming-soon){background:linear-gradient(145deg,#68758a,#465368)!important;border:1px solid #465368!important;box-shadow:inset 0 1px 0 #ffffff35,0 3px 0 #354153!important;color:#fff!important;cursor:not-allowed!important;opacity:1!important;transform:none!important;}
 
-/* Premium KING GARDEN channel access screen */
-#kgChannelGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:auto;padding:26px 20px;background:radial-gradient(ellipse at 50% 15%,#1c4938 0%,#0b211c 48%,#061410 100%);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f7f4e8}
-#kgChannelGate:before,#kgChannelGate:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-#kgChannelGate:before{width:340px;height:340px;top:-175px;right:-135px;border:1px solid #d7b75b24;box-shadow:0 0 90px #b9943920}
-#kgChannelGate:after{width:260px;height:260px;bottom:-150px;left:-120px;border:1px solid #d7b75b20;box-shadow:0 0 80px #b9943918}
+/* Mandatory Telegram channel membership gate */
+#kgChannelGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#e6f5dc,#f8fff5);font-family:Inter,system-ui,sans-serif}
 #kgChannelGate[hidden]{display:none!important}
-.kg-gate-card{position:relative;z-index:1;width:min(390px,100%);padding:30px 23px 24px;border:1px solid #d7b75b55;border-radius:27px;background:linear-gradient(155deg,#17372c 0%,#10281f 55%,#0c211a 100%);box-shadow:0 24px 65px #0008,inset 0 1px 0 #ffffff16;text-align:center;overflow:hidden}
-.kg-gate-card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#f0d887,#fff4c2,#c59d43,transparent)}
-.kg-gate-brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:25px;color:#e8d28b;font-size:11px;font-weight:900;letter-spacing:2.6px}
-.kg-gate-brand-mark{width:28px;height:28px;border:1px solid #c9aa5c88;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#365c43,#142b21);color:#e7ce82;font-size:15px;box-shadow:0 3px 12px #0004}
-.kg-gate-icon{width:82px;height:82px;margin:0 auto 19px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#d9c27a,#a9873e);border:1px solid #f6e5a4;box-shadow:inset 0 2px 5px #fff8,0 7px 0 #70572e,0 14px 25px #0005;color:#14271d}
-.kg-gate-icon svg{width:43px;height:43px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.kg-gate-eyebrow{margin:0 0 8px;color:#d9bf76;font-size:10px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
-.kg-gate-card h2{margin:0 0 11px;color:#fff9e9;font-size:25px;line-height:1.2;letter-spacing:-.6px}
-.kg-gate-card p{max-width:300px;margin:0 auto;color:#bdcbbf;font-size:13px;line-height:1.75}
-.kg-gate-divider{height:1px;margin:22px 0 18px;background:linear-gradient(90deg,transparent,#d5b65b55,transparent)}
-.kg-gate-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;margin-top:12px;padding:14px 16px;border:1px solid #e7d18d;border-radius:15px;background:linear-gradient(145deg,#e5cf88,#b18d43);color:#17291e;font-size:14px;font-weight:900;text-decoration:none;box-shadow:inset 0 1px 0 #fff9,0 5px 0 #745b2e,0 10px 20px #0004;transition:filter .15s ease}
-.kg-gate-btn:active{filter:brightness(.94)}
-.kg-gate-verify{background:linear-gradient(145deg,#214c3a,#163729);border:1px solid #7fa88a;color:#e8f3e8;box-shadow:inset 0 1px 0 #ffffff18,0 4px 0 #091a13,0 9px 18px #0003}
-#kgGateStatus{display:block;min-height:17px;margin-top:17px;color:#b9c8ba;font-size:11px;line-height:1.6}
-.kg-gate-secure{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:17px;color:#8fa998;font-size:10px;letter-spacing:.35px}
-.kg-gate-secure svg{width:13px;height:13px;stroke:#cbb36f;fill:none;stroke-width:1.8}
-@media(max-width:360px){.kg-gate-card{padding:25px 18px 21px}.kg-gate-card h2{font-size:22px}.kg-gate-icon{width:72px;height:72px}}
-@media(prefers-reduced-motion:reduce){.kg-gate-btn{transition:none}}
+.kg-gate-card{width:min(380px,100%);padding:26px 22px;border:1px solid #dcebd5;border-radius:25px;background:linear-gradient(155deg,#fff,#f5fbf0);box-shadow:0 18px 45px #236b3220;text-align:center}
+.kg-gate-icon{width:66px;height:66px;margin:0 auto 15px;border-radius:21px;display:grid;place-items:center;background:#e4f3dc;font-size:32px;box-shadow:0 4px 0 #d6e9cc}
+.kg-gate-card h2{margin:0 0 9px;color:#19351f;font-size:22px}
+.kg-gate-card p{margin:0;color:#687c69;font-size:13px;line-height:1.65}
+.kg-gate-btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:linear-gradient(145deg,#55a84c,#2d7939);color:#fff;font-size:14px;font-weight:850;text-decoration:none;box-shadow:0 4px 0 #23642f}
+.kg-gate-verify{background:linear-gradient(145deg,#e8f3e2,#d8ebcf);color:#236b32;border:1px solid #d3e6ca;box-shadow:0 3px 0 #c9dfbe}
+#kgGateStatus{display:block;margin-top:13px;color:#718772;font-size:11px;line-height:1.5}
 </style>
 </head>
 <body><div id="kgChannelGate" hidden role="dialog" aria-modal="true" aria-labelledby="kgGateTitle">
  <div class="kg-gate-card">
-  <div class="kg-gate-brand"><span class="kg-gate-brand-mark">✦</span>KING GARDEN</div>
-  <div class="kg-gate-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39V23"/><path d="M24 27C12 27 8 18 10 8c11 0 18 6 14 19Z"/><path d="M24 22C26 11 35 7 42 9c0 11-6 18-18 18"/><path d="M15 15c4 3 7 7 9 12M36 14c-5 3-9 7-12 12"/></svg></div>
-  <div class="kg-gate-eyebrow">Exclusive community access</div>
-  <h2 id="kgGateTitle">Join Our Official Channel</h2>
-  <p>Become part of the KING GARDEN community. Join our Telegram channel to unlock your dashboard and continue.</p>
-  <div class="kg-gate-divider"></div>
-  <a class="kg-gate-btn" href="https://t.me/calartrading59" target="_blank" rel="noopener"><span aria-hidden="true">➜</span> Join Telegram Channel</a>
-  <button class="kg-gate-btn kg-gate-verify" id="kgVerifyMembership" type="button"><span aria-hidden="true">✓</span> Verify Membership</button>
-  <small id="kgGateStatus">Join the channel, then verify your membership.</small>
-  <div class="kg-gate-secure"><svg viewBox="0 0 16 16"><path d="M3 7V5a5 5 0 0 1 10 0v2M2 7h12v7H2z"/></svg> Secure access · KING GARDEN</div>
+  <div class="kg-gate-icon">🌱</div>
+  <h2 id="kgGateTitle">Join Our Telegram Channel</h2>
+  <p>To access KING GARDEN, please join our official Telegram channel first. After joining, tap Verify Membership.</p>
+  <a class="kg-gate-btn" href="https://t.me/calartrading59" target="_blank" rel="noopener">📢 Join Telegram Channel</a>
+  <button class="kg-gate-btn kg-gate-verify" id="kgVerifyMembership" type="button">✓ Verify Membership</button>
+  <small id="kgGateStatus">You must join the channel to continue.</small>
  </div>
 </div><div id="gardenLaunchSplash" role="status" aria-label="Loading KING GARDEN"><div class="garden-splash-content"><div class="garden-splash-orbit"><div class="garden-splash-ring"></div><div class="garden-splash-ring ring-two"></div><div class="garden-splash-globe"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 52V29" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M32 34C13 34 9 19 12 8c16 0 25 8 20 25Z" fill="url(#leafA)" stroke="#fff" stroke-width="2"/><path d="M32 29C34 13 47 8 57 10c0 15-8 24-25 24" fill="url(#leafB)" stroke="#fff" stroke-width="2"/><path d="M18 16c5 4 9 9 12 15M50 17c-7 3-12 8-16 14" stroke="#eaffdf" stroke-width="1.8" stroke-linecap="round"/><defs><linearGradient id="leafA" x1="12" y1="8" x2="35" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ffe9"/><stop offset="1" stop-color="#8ed875"/></linearGradient><linearGradient id="leafB" x1="32" y1="10" x2="57" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#dfffca"/><stop offset="1" stop-color="#3f9b48"/></linearGradient></defs></svg></div><i class="garden-splash-spark one"></i><i class="garden-splash-spark two"></i></div><div class="garden-splash-brand">KING GARDEN</div><div class="garden-splash-tag">GROW • EARN • REPEAT</div><div class="garden-splash-track"><span></span></div></div></div><div class="app">
 <header>
