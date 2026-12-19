@@ -232,7 +232,7 @@ button:focus-visible {
 #kgGateStatus{display:block;margin-top:13px;color:#718772;font-size:11px;line-height:1.5}
 </style>
 </head>
-<body><div id="kgChannelGate" role="dialog" aria-modal="true" aria-labelledby="kgGateTitle">
+<body><div id="kgChannelGate" hidden role="dialog" aria-modal="true" aria-labelledby="kgGateTitle">
  <div class="kg-gate-card">
   <div class="kg-gate-icon">🌱</div>
   <h2 id="kgGateTitle">Join Our Telegram Channel</h2>
@@ -620,15 +620,20 @@ async function startGardenAccessGate(){
  const verify=document.getElementById('kgVerifyMembership');
  const status=document.getElementById('kgGateStatus');
  const tg=window.Telegram&&window.Telegram.WebApp;
+ let appConnected=false;
+ let checking=false;
  if(!tg||!tg.initData){
+  if(gate)gate.hidden=false;
   if(status)status.textContent='Please open KING GARDEN from the Telegram bot.';
   if(verify)verify.disabled=true;
   return;
  }
  try{tg.ready();tg.expand();}catch(e){}
- async function checkMembership(){
-  if(verify){verify.disabled=true;verify.textContent='Checking…';}
-  if(status)status.textContent='Checking your channel membership…';
+ async function checkMembership(fromButton){
+  if(checking)return;
+  checking=true;
+  if(fromButton&&verify){verify.disabled=true;verify.textContent='Checking…';}
+  if(fromButton&&status)status.textContent='Checking your channel membership…';
   try{
    const response=await fetch('https://ojdgceqltlplwcbdzrey.supabase.co/functions/v1/check-channel-membership',{
     method:'POST',
@@ -641,21 +646,28 @@ async function startGardenAccessGate(){
     throw new Error(result.error||'Membership check failed.');
    }
    if(result.member){
-    if(status)status.textContent='Membership verified. Opening KING GARDEN…';
-    if(gate)gate.remove();
-    connectTelegramAccount();
+    if(gate)gate.hidden=true;
+    if(status)status.textContent='Membership verified.';
+    if(!appConnected){appConnected=true;connectTelegramAccount();}
    }else{
+    if(gate)gate.hidden=false;
     if(status)status.textContent='You have not joined the channel yet. Join it, then verify again.';
    }
   }catch(error){
+   if(gate)gate.hidden=false;
    if(status)status.textContent=error.message||'Could not verify. Please try again.';
   }finally{
+   checking=false;
    if(verify&&document.body.contains(verify)){verify.disabled=false;verify.textContent='✓ Verify Membership';}
   }
  }
- if(verify)verify.addEventListener('click',checkMembership);
+ if(verify)verify.addEventListener('click',()=>checkMembership(true));
+ // Silently check on every app opening; show the join screen only for non-members.
+ await checkMembership(false);
+ // Recheck when the user returns to the Mini App and periodically, so leaving the channel revokes access.
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkMembership(false);});
+ window.setInterval(()=>{if(document.visibilityState==='visible')checkMembership(false);},60000);
 }
-
 function hideGardenLaunchSplash(){const splash=document.getElementById('gardenLaunchSplash');if(!splash)return;splash.classList.add('is-hidden');setTimeout(()=>splash.remove(),650);}
 window.setTimeout(hideGardenLaunchSplash,2100);
 startGardenAccessGate();
